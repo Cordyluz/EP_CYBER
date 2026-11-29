@@ -1,0 +1,4 @@
+{
+  "title": "API",
+  "pages": ["stats", "stats-v2", "events", "admin", "mcp"]
+}

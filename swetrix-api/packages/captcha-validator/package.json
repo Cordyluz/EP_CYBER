@@ -1,0 +1,48 @@
+{
+  "name": "@swetrix/captcha-validator",
+  "version": "1.0.0",
+  "description": "Swetrix CAPTCHA token validator package.",
+  "keywords": [
+    "analytics",
+    "captcha",
+    "privacy",
+    "swetrix",
+    "validation"
+  ],
+  "homepage": "https://swetrix.com/captcha",
+  "bugs": {
+    "url": "https://github.com/Swetrix/swetrix/issues"
+  },
+  "license": "MIT",
+  "author": "Andrii Romasiun <andrii@swetrix.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Swetrix/swetrix.git"
+  },
+  "funding": "https://ko-fi.com/andriir",
+  "main": "dist/captcha-validator.cjs.js",
+  "module": "dist/captcha-validator.es5.js",
+  "typings": "dist/esnext/index.d.ts",
+  "esnext": "dist/esnext/index.js",
+  "scripts": {
+    "prebuild": "rimraf dist",
+    "prepublish": "npm run build",
+    "build": "rollup -c && tsc -p tsconfig.esnext.json",
+    "start": "rollup -c -w",
+    "tsc": "tsc -p tsconfig.esnext.json"
+  },
+  "dependencies": {
+    "@types/node": "^18.15.3",
+    "tslib": "^2.5.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^24.0.1",
+    "@rollup/plugin-node-resolve": "^15.0.1",
+    "rimraf": "^4.4.0",
+    "rollup": "^2.79.1",
+    "rollup-plugin-node-resolve": "^5.2.0",
+    "rollup-plugin-sourcemaps": "^0.6.3",
+    "rollup-plugin-typescript2": "^0.34.1",
+    "typescript": "^5.0.2"
+  }
+}

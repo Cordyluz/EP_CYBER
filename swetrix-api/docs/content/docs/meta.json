@@ -1,0 +1,30 @@
+{
+  "title": "Docs",
+  "pages": [
+    "---Get Started---",
+    "introduction",
+    "add-script",
+    "script-reference",
+    "error-tracking",
+    "traffic-sources",
+    "visitor-identification",
+    "troubleshooting",
+    "---Integrations---",
+    "integration-guides",
+    "integrations",
+    "---Settings & Billing---",
+    "analytics-dashboard",
+    "sitesettings",
+    "data-import",
+    "accountsettings",
+    "billing",
+    "---Developers---",
+    "...adblockers",
+    "...api",
+    "---Resources---",
+    "selfhosting",
+    "contribute",
+    "---Captcha---",
+    "...captcha"
+  ]
+}

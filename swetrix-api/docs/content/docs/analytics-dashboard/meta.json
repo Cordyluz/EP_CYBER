@@ -1,0 +1,22 @@
+{
+  "title": "Analytics Dashboard",
+  "pages": [
+    "ask-ai",
+    "traffic",
+    "seo",
+    "performance",
+    "journeys",
+    "funnels",
+    "alerts",
+    "profiles-and-sessions",
+    "session-replays",
+    "error-tracking",
+    "goals",
+    "feature-flags",
+    "experiments",
+    "captcha",
+    "revenue-tracking",
+    "segments",
+    "live-visitors"
+  ]
+}

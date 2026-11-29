@@ -1,0 +1,1364 @@
+{
+  "apiNotifications": {
+    "somethingWentWrong": "Quelque chose s'est mal passé, veuillez réessayer",
+    "emailRegistered": "Un utilisateur avec cet e-mail existe déjà",
+    "leakedPassword": "Le mot de passe fourni a été divulgué, veuillez en utiliser un autre",
+    "rateLimitHit": "Trop de demandes, veuillez réessayer plus tard",
+    "cancelSubFirst": "Veuillez d'abord annuler votre abonnement payant",
+    "accountDeleted": "Votre compte a été supprimé",
+    "accountDeleteError": "Erreur lors de la suppression de votre compte",
+    "updatedPeriodEmailReports": "La période des rapports par e-mail de l'utilisateur a été mise à jour",
+    "updatedPeriodEmailReportsError": "Une erreur s'est produite lors de la mise à jour de la période des rapports par e-mail de l'utilisateur",
+    "roleUpdated": "Le rôle de l'utilisateur a été modifié",
+    "roleUpdateError": "Erreur lors de la modification du rôle de l'utilisateur",
+    "userInvited": "L'utilisateur a été invité à rejoindre votre projet",
+    "userInviteError": "Erreur lors de l'invitation de l'utilisateur à votre projet",
+    "userRemoved": "L'utilisateur a été retiré de votre projet",
+    "userRemoveError": "Erreur lors de la suppression de l'utilisateur de votre projet",
+    "quitProjectError": "Erreur lors de la sortie du projet",
+    "payoutInfoError": "Une erreur s'est produite lors de la demande d'informations de paiement",
+    "quitProject": "Vous avez quitté le projet",
+    "quitOrganisation": "Vous avez quitté l'organisation",
+    "quitOrganisationError": "Une erreur s'est produite lors du départ de l'organisation",
+    "acceptInvitationError": "Erreur lors de l'acceptation de l'invitation au projet",
+    "acceptInvitation": "L'invitation au projet a été acceptée",
+    "acceptOrganisationInvitation": "L'invitation à rejoindre l'organisation a été acceptée",
+    "acceptOrganisationInvitationError": "Une erreur s'est produite lors de l'acceptation de l'invitation à l'organisation",
+    "subscriptionUpdated": "Votre abonnement a été mis à jour",
+    "generate2FAError": "Erreur lors de la génération du code 2FA",
+    "integrationRemovalError": "Erreur lors de la suppression de l'intégration",
+    "integrationSaveError": "Échec de l'enregistrement de l'intégration, assurez-vous que vous avez entré une entrée valide",
+    "enterACorrectNumber": "Veuillez entrer un numéro correct",
+    "numberCantBeNegative": "Le nombre ne peut pas être négatif",
+    "numberCantBeBigger": "Le nombre ne peut pas être plus grand que {{max}}",
+    "invalidToken": "Jeton invalide",
+    "transferRequestSent": "Demande de transfert envoyée",
+    "transferProjectReject": "La demande de transfert de projet a été annulée",
+    "socialisationGenericError": "Erreur lors de la liaison du compte Swetrix avec un service tiers",
+    "socialisationUnlinkGenericError": "Erreur lors du détachement du compte Swetrix du service tiers",
+    "socialisationAuthGenericError": "Erreur lors de l'authentification avec un service tiers",
+    "socialAccountLinked": "Le compte Swetrix a été lié avec votre fournisseur sélectionné",
+    "socialAccountUninked": "Le compte Swetrix a été détaché du fournisseur sélectionné",
+    "enterPassword": "Veuillez entrer le mot de passe",
+    "incorrectPassword": "Mot de passe incorrect, veuillez réessayer",
+    "funnelCreated": "L'entonnoir a été créé",
+    "funnelUpdated": "L'entonnoir a été mis à jour",
+    "funnelDeleted": "L'entonnoir a été supprimé",
+    "errorCode": "Code d'erreur: {{error}}",
+    "updateErrorStatusFailed": "Une erreur s'est produite lors de la mise à jour du statut d'erreur",
+    "errorStatusUpdated": "Le statut d'erreur a été mis à jour",
+    "enterSegmentName": "Veuillez saisir un nom de segment",
+    "inputCannotBeEmpty": "Ce champ de saisie ne doit pas être vide",
+    "segmentDeleted": "Le segment a été supprimé",
+    "organisationCreated": "L'organisation a été créée",
+    "organisationCreateError": "Une erreur s'est produite lors de la création de l'organisation",
+    "organisationDeleted": "L'organisation a été supprimée",
+    "projectRemovedFromOrganisation": "Le projet a été retiré de l'organisation",
+    "projectAddedToOrganisation": "Le projet a été ajouté à l'organisation",
+    "projectRemoveError": "Une erreur s'est produite lors de la suppression du projet de l'organisation",
+    "projectAddError": "Une erreur s'est produite lors de l'ajout du projet à l'organisation",
+    "orgUserRemoved": "L'utilisateur a été retiré de l'organisation",
+    "orgUserRemoveError": "Une erreur s'est produite lors de la suppression de l'utilisateur de l'organisation",
+    "orgSettingsUpdated": "Les paramètres de l’organisation ont été mis à jour",
+    "projectAssigned": "Le projet a été assigné à l'organisation",
+    "projectAssignError": "Échec de l'attribution du projet à l'organisation",
+    "failedToLoadUsageInfo": "Impossible de charger les informations d'utilisation"
+  },
+  "common": {
+    "features": "Fonctionnalités",
+    "docs": "Documentation",
+    "bookACall": "Réserver un appel avec le fondateur",
+    "getStarted": "Commencer",
+    "billing": "Facturation",
+    "pricing": "Tarification",
+    "faqs": "FAQs",
+    "accountSettings": "Paramètres du compte",
+    "liveDemo": "Démo en direct",
+    "dashboard": "Tableau de bord",
+    "logout": "Déconnexion",
+    "save": "Enregistrer",
+    "continue": "Continuer",
+    "confirm": "Confirmer",
+    "amount": "Montant",
+    "date": "Date",
+    "success": "Succès",
+    "info": "Informations",
+    "error": "Erreur",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "gotIt": "J'ai compris",
+    "settings": "Paramètres",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "closePopup": "Fermer le pop-up",
+    "learnMore": "En savoir plus",
+    "yes": "Oui",
+    "no": "Non",
+    "is": "est",
+    "isNot": "n'est pas",
+    "invite": "Inviter",
+    "pending": "En attente",
+    "notConnected": "Non connecté",
+    "connected": "Connecté",
+    "goBack": "Retour",
+    "accept": "Accepter",
+    "reject": "Rejeter",
+    "delete": "Supprimer",
+    "quit": "Quitter",
+    "enable": "Activer",
+    "disable": "Désactiver",
+    "copied": "Copié",
+    "new": "Nouveau",
+    "loading": "Chargement...",
+    "edit": "Modifier",
+    "account": "Compte",
+    "transferring": "Transfert en cours",
+    "link": "Lier",
+    "unlink": "Dissocier",
+    "nothingFound": "Aucun résultat",
+    "oneMember": "1 membre",
+    "xMembers": "{{number}} Membres",
+    "general": "Général",
+    "fixIt": "Réparer",
+    "errorOccured": "Une erreur s'est produite : {{error}}",
+    "name": "Nom",
+    "notSet": "Non défini",
+    "remove": "Supprimer",
+    "pagination": "Affichage de <0>{{start}}</0> à <0>{{end}}</0> sur <0>{{total}}</0> résultats",
+    "resultsPerPage": "Résultats par page",
+    "communityEdition": "Édition Communautaire",
+    "allPosts": "Tous les articles"
+  },
+  "featureFlags": {
+    "title": "Drapeaux de fonctionnalités",
+    "description": "Activer ou désactiver les fonctionnalités expérimentales pour essayer de nouvelles fonctionnalités avant leur sortie complète. Les indicateurs de fonctionnalités vous permettent de tester de nouvelles fonctionnalités et de fournir des commentaires.",
+    "updated": "Les indicateurs de fonctionnalités ont été mis à jour avec succès",
+    "error": "Échec de la mise à jour des drapeaux de fonctionnalités",
+    "dashboard-period-selector": {
+      "title": "Sélecteur de période du tableau de bord",
+      "description": "Permet le sélecteur de période sur le tableau de bord, vous permettant de voir le nombre de pages vues pour différentes périodes (si ce drapeau de fonctionnalité est désactivé, la période par défaut est de {{defaultPeriod}} jours)."
+    },
+    "dashboard-analytics-tabs": {
+      "title": "Onglets d'Analyse du Tableau de Bord",
+      "description": "Active les onglets d'analyse dans le tableau de bord, fournissant différentes vues de vos données telles que les sites à trafic élevé/faible, les projets abandonnés et plus encore."
+    },
+    "dashboard-hostname-cards": {
+      "title": "Navigation du tableau de bord basée sur le nom d'hôte",
+      "description": "Remplace la navigation traditionnelle basée sur les projets par une navigation basée sur les noms d'hôtes - au lieu de voir des projets individuels, vous voyez les noms d'hôtes des données d'analyse à la place. Cela est utile si vous avez beaucoup de sites Web et que vous ne souhaitez pas créer un projet pour chacun d'eux, vous pouvez donc créer un projet unique et y collecter toutes les données."
+    }
+  },
+  "performance": {
+    "slogan": "<span>Contrôle des performances</span> de l'utilisateur final afin de fournir des sites web rapides.",
+    "description": "Offrez une expérience parfaite à vos utilisateurs, et nous vous informerons si votre site est assez rapide.",
+    "fast": {
+      "title": "Tout le monde aime un site web rapide",
+      "desc": "Les gens adorent les sites web rapides, donc en plus des <indexUrl>analyses de trafic</indexUrl>, Swetrix vous permet d'analyser la vitesse de votre site web et de surveiller d'autres métriques de performance basées sur le trafic réel de vos utilisateurs. Les utilisateurs sont plus susceptibles d'<wpostatsUrl>abandonner votre site web</wpostatsUrl> s'il met trop de temps à charger, prenez les devants sur ces problèmes et mesurez les indicateurs issus des interactions réelles.",
+      "list": [
+        "Mesurer quelles pages prennent trop de temps à charger",
+        "Agréger les données de performance par géolocalisation, navigateur, type d'appareil, page et autres métriques",
+        "Comparer la vitesse du site aux périodes précédentes pour analyser les éventuels problèmes ou améliorations"
+      ]
+    },
+    "metrics": {
+      "title": "Analyser toutes les mesures clés dans un seul outil",
+      "desc": "Avec Swetrix, vous pouvez mesurer les métriques clés telles que le temps de chargement global de la page, des analyses détaillées par TTFB, DNS, temps de résolution TLS et autres métriques. Répartissez les données en différents centiles pour voir comment votre site performe pour les personnes ayant des connexions internet rapides et lentes."
+    },
+    "privacy": {
+      "title": "Confidentialité avant tout, facile à utiliser",
+      "desc": "Swetrix est conçu avec une approche axée sur la confidentialité et la transparence. Nous n'utilisons pas de cookies et ne collectons pas d'informations personnelles de nos utilisateurs. Il n'y a pas de suivi entre les sites ou entre les appareils. Les données ne sont jamais vendues aux annonceurs ou à qui que ce soit d'autre.\nLe tableau de bord Swetrix est très intuitif à utiliser, vous donnant des données en temps réel et une vue claire de votre site web. Il n'y a pas de couches de menus, pas besoin d'exporter vos données dans des rapports personnalisés pour bien les comprendre."
+    }
+  },
+  "errors": {
+    "slogan": "Outil de <span>suivi des erreurs</span> des utilisateurs finaux pour offrir des expériences sans bug.",
+    "description": "Concentrez-vous sur la création de belles applications, et nous vous informerons si quelque chose ne va pas.",
+    "fast": {
+      "title": "Offrir des expériences sans bugs",
+      "desc": "Tout le monde déteste les bugs, donc en plus des analyses de <indexUrl>trafic</indexUrl> et de <perfUrl>performance</perfUrl>, Swetrix vous permet de surveiller les erreurs de votre site web pour les résoudre rapidement. Configurez facilement le suivi des erreurs avec <oneLC>une seule ligne de code</oneLC>, afin de pouvoir vous concentrer sur le développement de vos applications plutôt que sur la chasse aux bugs.",
+      "list": [
+        "Obtenez une vue d'ensemble des types d'erreurs présentes sur votre site web",
+        "Visualisez les détails d'erreurs spécifiques et les données agrégées par géolocalisation, navigateur, type d'appareil, page et autres métriques",
+        "Comprenez si le bug est nouveau ou s'est reproduit, facilitant ainsi sa correction"
+      ]
+    },
+    "track": {
+      "title": "Suivre toutes les erreurs avec un seul outil",
+      "desc": "Avec Swetrix, vous pouvez suivre exactement quels types derrors vos utilisateurs rencontrent et quand. Nous vous donnons également des informations sur les navigateurs, systèmes d'exploitation, appareils et plus encore, rendant la résolution des problèmes encore plus facile."
+    }
+  },
+  "marketers": {
+    "slogan": "Découvrez les <span>analyses web open-source</span> ultimes conçues pour les <span>spécialistes marketing</span>",
+    "description": "Swetrix est un outil complet pour mener vos campagnes, optimiser vos stratégies et obtenir un succès inégalé - le tout dans un même service.",
+    "whyUs": [
+      {
+        "name": "Intégration et configuration faciles",
+        "desc": [
+          "<span>Démarrage Rapide :</span> Swetrix offre une <integrationLink>intégration</integrationLink> facile avec vos systèmes existants et une configuration rapide, permettant aux marketeurs de commencer à analyser le trafic rapidement.",
+          "<span>Interface simple :</span> Une interface intuitive qui ne nécessite pas de connaissances techniques approfondies permet aux marketeurs de naviguer et d'utiliser le service facilement."
+        ]
+      },
+      {
+        "name": "Fonctionnalités d'analyse avancées",
+        "desc": [
+          "<span>Analyse détaillée du trafic :</span> Swetrix propose une large gamme de métriques pour analyser le comportement des utilisateurs, aidant les marketeurs à prendre des décisions éclairées.",
+          "<span>Rapports flexibles :</span> Swetrix offre la possibilité de personnaliser les rapports pour répondre aux besoins spécifiques des marketeurs, leur permettant de se concentrer sur les métriques les plus importantes."
+        ]
+      },
+      {
+        "name": "Conformité de la confidentialité et de la réglementation",
+        "desc": [
+          "<span>Conformité RGPD :</span> Swetrix est conforme au RGPD, ce qui garantit une utilisation sûre et légale du service.",
+          "<span>Sécurité des données :</span> Niveau élevé de protection des données, ce qui est important pour les marketeurs qui travaillent avec des informations sensibles."
+        ]
+      },
+      {
+        "name": "Service client",
+        "desc": [
+          "<span>Support de haute qualité :</span> Swetrix fournit un support rapide et efficace pour aider les marketeurs à résoudre toute question ou problème.",
+          "<span>Matériel éducatif :</span> Accès aux ressources d'apprentissage et <discordUrl>conseils</discordUrl> pour vous aider à tirer le meilleur parti du service."
+        ]
+      },
+      {
+        "name": "Flexibilité et évolutivité",
+        "desc": [
+          "<span>Différents plans tarifaires :</span> Swetrix propose différents plans tarifaires pour convenir à tous les budgets et besoins, permettant aux marketeurs de choisir la meilleure option.",
+          "<span>Scalabilité :</span> La capacité d'étendre les fonctionnalités du service en fonction de la croissance et des besoins de l'entreprise."
+        ]
+      },
+      {
+        "name": "Comparaison avec la concurrence",
+        "desc": [
+          "<span>Transparence et confiance :</span> Swetrix est ouvert et transparent, ce qui crée de la confiance parmi les utilisateurs.",
+          "<span>Fonctionnalités uniques :</span> Swetrix propose des dizaines de fonctionnalités uniques et utiles, et en voici quelques-unes.."
+        ]
+      }
+    ]
+  },
+  "startups": {
+    "slogan": "Axées sur la confidentialité <span>analyses web</span> adaptées pour <span>les startups</span>",
+    "description": "Swetrix est un outil complet pour gérer vos campagnes, optimiser vos stratégies et analyser votre trafic - tout en un seul service, sans compromettre la confidentialité des utilisateurs.",
+    "whyUs": [
+      {
+        "name": "Conformité de la confidentialité et de la réglementation",
+        "desc": [
+          "<span>Sécurité des données :</span> Swetrix se concentre sur la protection des données des utilisateurs en n'utilisant pas de cookies, ce qui garantit un haut degré de confidentialité.",
+          "<span>Conformité au RGPD :</span> Contrairement à Google Analytics, Swetrix respecte le RGPD, ce qui en fait un choix sûr pour les startups soucieuses de la conformité légale."
+        ]
+      },
+      {
+        "name": "Simplicité et facilité d'utilisation",
+        "desc": [
+          "<span>Interface intuitive :</span> Swetrix offre une interface simple et directe, facilitant son utilisation même pour ceux sans expérience technique.",
+          "<span>Intégration facile :</span> <integrationLink>Intégration</integrationLink> avec Swetrix demande un minimum de temps et d'efforts, ce qui permet aux startups de commencer rapidement à utiliser le service."
+        ]
+      },
+      {
+        "name": "Concentrez-vous sur les besoins du client",
+        "desc": [
+          "<span>Solutions personnalisées :</span> Swetrix offre des paramètres flexibles et la capacité de s’adapter aux besoins individuels de chaque startup.",
+          "<span>Support client :</span> Un support client de haute qualité qui aide à résoudre rapidement tout problème et ajustement."
+        ]
+      },
+      {
+        "name": "Accessibilité et rentabilité",
+        "desc": [
+          "<span>Prix compétitifs :</span> Swetrix propose des tarifs compétitifs, ce qui est particulièrement important pour les startups avec un budget serré.",
+          "<span>Période d'essai gratuite :</span> La possibilité de tester gratuitement le service permet aux startups d'évaluer ses avantages sans risques financiers."
+        ]
+      },
+      {
+        "name": "Fonctionnalités",
+        "desc": [
+          "<span>Analyse avancée du trafic :</span> Swetrix fournit une analyse détaillée du trafic avec une variété de métriques pour aider les startups à mieux comprendre leurs utilisateurs.",
+          "<span>Rapports et analyses :</span> Rapports et analyses flexibles qui vous aident à prendre des décisions éclairées basées sur les données."
+        ]
+      },
+      {
+        "name": "Avantages par rapport à la concurrence",
+        "desc": [
+          "<span>Transparence :</span> Contrairement à certains concurrents, Swetrix est transparent dans ses opérations, ce qui crée de la confiance parmi les utilisateurs.",
+          "<span>Concentrez-vous sur la confidentialité :</span> Swetrix se concentre sur la protection de la vie privée, ce qui nous distingue des autres solutions sur le marché."
+        ]
+      }
+    ]
+  },
+  "smbs": {
+    "slogan": "Axées sur la confidentialité et faciles à utiliser <span>analyses web</span> adaptées pour les <span>petites entreprises</span>",
+    "description": "Swetrix est un service d'analyse web tout-en-un qui permet aux entrepreneurs et aux petites entreprises de suivre leurs campagnes, d'analyser le trafic et les performances de leur site web sans compromettre la confidentialité des utilisateurs.",
+    "whyUs": [
+      {
+        "name": "Simplicité et efficacité",
+        "desc": [
+          "<span>Intégration et configuration faciles :</span> Swetrix <integrationLink>s'intègre parfaitement</integrationLink> à vos systèmes existants, vous permettant de commencer rapidement à utiliser le service sans nécessiter de configuration technique complexe.",
+          "<span>Interface intuitive :</span> Une interface claire et facile à utiliser qui permet aux responsables d’obtenir rapidement les informations dont ils ont besoin sans effort supplémentaire."
+        ]
+      },
+      {
+        "name": "Disponibilité de l'information",
+        "desc": [
+          "<span>Temps réel :</span> Swetrix fournit des données en temps réel (en quelques secondes), ce qui permet aux responsables de répondre rapidement aux changements de comportement des clients et au trafic.",
+          "<span>Rapports flexibles :</span> La possibilité de personnaliser les rapports afin de répondre aux besoins spécifiques de votre entreprise et de vous aider à prendre des décisions éclairées."
+        ]
+      },
+      {
+        "name": "Confidentialité et sécurité",
+        "desc": [
+          "<span>Protection des données :</span> Swetrix offre un niveau élevé de confidentialité et de protection des données, ce qui est essentiel pour les dirigeants qui veulent protéger les informations de leurs clients.",
+          "<span>Conformité réglementaire :</span> Respect du RGPD et des autres exigences réglementaires, garantissant la sécurité juridique du service."
+        ]
+      },
+      {
+        "name": "Support et assistance",
+        "desc": [
+          "<span>Support client de haute qualité :</span> Swetrix fournit un support rapide et efficace pour aider les responsables à résoudre tous les problèmes qu'ils peuvent rencontrer.",
+          "<span>Ressources éducatives :</span> nous avons une communauté bien développée sur <discordUrl>Discord</discordUrl> et sur <twitterUrl>Twitter</twitterUrl>, où nous sommes toujours ravis de vous aider."
+        ]
+      },
+      {
+        "name": "Économique et flexible",
+        "desc": [
+          "<span>Prix abordables :</span> Des prix compétitifs qui permettent aux gestionnaires de petites entreprises d'obtenir tous les outils dont ils ont besoin sans dépenses financières importantes.",
+          "<span>Forfaits flexibles :</span> La possibilité de choisir différents forfaits adaptés à la taille et aux besoins de l'entreprise."
+        ]
+      },
+      {
+        "name": "Analyses et optimisation",
+        "desc": [
+          "<span>Analyses détaillées :</span> Swetrix propose une analyse avancée du trafic pour aider les responsables à mieux comprendre le comportement des clients et optimiser les processus métier.",
+          "<span>Optimisation marketing :</span> Capacité à analyser l’efficacité des campagnes marketing et à ajuster les stratégies pour obtenir de meilleurs résultats."
+        ]
+      }
+    ]
+  },
+  "main": {
+    "ukrSupport": "Soutenez l'armée ukrainienne pour combattre l'invasion russe.",
+    "slogan": "Découvrez <span>l'histoire</span> que racontent les clics et les défilements de vos clients",
+    "description": "Obtenez toutes les informations dont vous avez besoin sur vos utilisateurs et visiteurs de site web sans les tracas liés à l'affichage des bannières de cookies. Profitez d'une analyse web intuitive, facile à utiliser et conforme au RGPD sans porter atteinte à la vie privée de vos visiteurs.",
+    "understandTheirUsers": "<0>{{amount}}</0> personnes comprennent leurs utilisateurs",
+    "perfect": "C'est parfait pour <0>les marketeurs</0>, <1>les start-ups</1>, <2>les petites entreprises</2> et pratiquement tout type d'entreprise !",
+    "trustedBy": "Approuvé par les gouvernements, les ONG et les entreprises innovantes",
+    "startAXDayFreeTrial": "Essai gratuit de {{amount}} jours",
+    "metric": "Métrique",
+    "demoGeoReports": "Oui, c'est un standard. Mais nous suivons exactement d'où viennent vos utilisateurs.",
+    "peopleLoveSwetrix": "Les gens 🥰 Swetrix",
+    "whyPeopleLoveSwetrix": "Swetrix est un service éthique et puissant. Des centaines de personnes ont déjà abandonné Google Analytics et d'autres solutions pour passer à Swetrix.",
+    "weAreOpensource": "Nous sommes <url>open source</url>",
+    "coreFeatures": "Uniquement les fonctionnalités dont vous avez besoin",
+    "problem": {
+      "title": "Avez-vous du mal à comprendre vos données analytiques ?",
+      "description": "De nombreuses solutions d’analyse Web sont soit trop complexes et accablantes, soit trop simples et n’offrent pas suffisamment d’informations. Les propriétaires d’entreprise ne comprennent pas leurs clients et perdent de l’argent.",
+      "step1": "Le propriétaire d'entreprise collecte des données Web",
+      "step2": "Dépassé par <u>des tableaux de bord complexes</u> ou limité par des indicateurs trop simplistes",
+      "step3": "Prend des décisions non éclairées et manque des opportunités de croissance"
+    },
+    "butThereIsASolution": "Mais il existe une solution...",
+    "knowYourCustomers": "Connaissez vos clients et vos utilisateurs",
+    "insights": {
+      "title": "Obtenez des informations sur le trafic",
+      "description": "Swetrix vous aide à tout comprendre sur le trafic de votre site web. Découvrez combien de personnes sont en ligne, quelles pages sont les plus populaires, d'où viennent vos utilisateurs, et bien plus encore."
+    },
+    "painPoints": {
+      "title": "Suivez la vitesse du site",
+      "description": "Personne n'aime les sites web lents. Les utilisateurs sont plus susceptibles d'abandonner votre site web s'il met trop de temps à charger ; prenez les devants sur ces problèmes et mesurez les indicateurs issus des interactions réelles."
+    },
+    "customisation": {
+      "title": "Personnalisation complète",
+      "description": "Il manque une fonctionnalité ? Nous la développerons :) Vous pouvez également créer vos propres fonctionnalités ou installer des modules complémentaires tiers depuis notre place de marché des extensions."
+    },
+    "integrations": {
+      "title": "Fonctionne sur n'importe quelle plateforme",
+      "description": "Avec des dizaines d'intégrations, Swetrix facilite la connexion de votre site web et la connaissance de vos utilisateurs, sans configuration préalable."
+    },
+    "sessions": {
+      "title": "Analyse de session",
+      "description": "Analysez les sessions des utilisateurs de votre site Web et prenez des décisions fondées sur les données."
+    },
+    "cookies": {
+      "title": "Oubliez les bannières de cookies gênantes",
+      "description": "Swetrix n'utilise pas de cookies pour le suivi, vous pouvez donc oublier toutes ces bannières de cookies agaçantes. Nous collectons des données analytiques de manière anonyme afin de respecter la vie privée de vos utilisateurs. Nous ne collectons pas d'identifiants personnels et n'effectuons pas de suivi multi-appareils."
+    },
+    "utms": {
+      "title": "Analyse des campagnes marketing et des newsletters",
+      "description": "Utilisez les balises UTM pour identifier vos publicités, vos publications sur les réseaux sociaux et vos campagnes par e-mail afin de voir le trafic qu'ils génèrent et les revenus qu'ils apportent."
+    },
+    "funnels": {
+      "title": "Flux d'utilisateurs & entonnoirs marketing",
+      "description": "Suivez comment les utilisateurs accèdent à votre site et sachez où ils vont. Étudiez le comportement, visualisez et comprenez le parcours de vos utilisateurs."
+    },
+    "eCommerce": {
+      "title": "Commerce électronique et événements personnalisés (vraiment facile à configurer)",
+      "description": "Envoyez des événements personnalisés avec des propriétés personnalisées pour suivre l'activité des utilisateurs ou les ventes. Analysez ces données facilement dans notre tableau de bord intuitif. Créez des vues réutilisables pour voir rapidement et repérer les tendances de vos ventes."
+    },
+    "opensource": [
+      {
+        "desc": "Installez Swetrix sur vos propres serveurs - le code source est disponible pour tout le monde."
+      },
+      {
+        "desc": "Trouvez des bugs et proposez des améliorations - la communauté vous en sera reconnaissante."
+      },
+      {
+        "desc": "Vos données sont protégées, toutes les fonctionnalités et corrections sont mises en œuvre en quelques jours par nos développeurs."
+      }
+    ],
+    "timeToDitchGoogleAnalytics": "Il est temps de <colour>laisser tomber</colour> Google Analytics.",
+    "whyDitch": "Vous en avez assez de la frustration, de la complexité et des problèmes de confidentialité de Google Analytics ? Nous aussi. C'est pourquoi nous avons créé Swetrix : l'alternative éthique, open source et entièrement sans cookies.",
+    "custSupport": "Vous n'avez pas trouvé la réponse que vous cherchez ? Contactez notre équipe de <mail>support client</mail>.",
+    "whyUs": "Pourquoi nous",
+    "ourStats": "Nos statistiques",
+    "statsDesc": "Swetrix est construit sur la confiance des utilisateurs dans le service et est également capable de gérer des milliers d'utilisateurs et de sites web.",
+    "users": "Utilisateurs enregistrés",
+    "websites": "Sites web ajoutés",
+    "pageviews": "Événements suivis",
+    "whyUseSwetrix": "Pourquoi utiliser <swetrix>Swetrix</swetrix> s'il y a <competitor></competitor> ?",
+    "competitiveFeatures": {
+      "perf": "Surveillance des performances",
+      "ext": "Extensions personnalisées",
+      "gdpr": "Compatible RGPD",
+      "usfl": "Flux utilisateur",
+      "funnels": "Entonnoirs",
+      "sessionAnalysis": "Analyse de session",
+      "alrt": "Alertes personnalisées",
+      "pbld": "Tableaux de bord publics",
+      "shad": "Partage de tableaux de bord",
+      "open": "Source ouverte",
+      "ckfree": "Analyse sans cookies",
+      "api": "API développeur",
+      "2fa": "Authentification à deux facteurs"
+    },
+    "freeToTry": "Essayez gratuitement",
+    "easyToUse": "Facile à utiliser",
+    "privacyFirst": "La confidentialité avant tout"
+  },
+  "referral": {
+    "desc": "Swetrix est une alternative éthique, open source et totalement sans cookies à Google Analytics. Il vous permet de comprendre le comportement de vos utilisateurs, de surveiller les performances de votre site web, de suivre vos campagnes marketing et bien plus encore. Le tout sans porter atteinte à la vie privée de vos utilisateurs !",
+    "cookieDetails": "Si vous cliquez sur les boutons ci-dessus, un cookie sera enregistré pendant {{days}} jours pour récompenser la personne qui vous a parrainé et vous offrir {{discount}} % de réduction sur votre première facture.",
+    "buttons": "Cliquez sur ces boutons pour bénéficier de {{discount}} % de réduction sur votre première facture !"
+  },
+  "unsubscribe": {
+    "success": "Vous vous êtes désabonné des rapports d'analyse par e-mail"
+  },
+  "auth": {
+    "recovery": {
+      "title": "Récupération de compte",
+      "save": "Enregistrer le nouveau mot de passe",
+      "newPassword": "Votre nouveau mot de passe",
+      "updated": "Votre mot de passe a été mis à jour"
+    },
+    "forgot": {
+      "sent": "Un e-mail de réinitialisation de mot de passe a été envoyé à l'adresse spécifiée",
+      "reset": "Réinitialiser le mot de passe"
+    },
+    "signin": {
+      "title": "Se connecter à votre compte",
+      "forgot": "Mot de passe oublié ?",
+      "button": "Se connecter",
+      "2fa": "Authentification à deux facteurs",
+      "2faDesc": "Ouvrez l'application d'authentification à deux facteurs sur votre appareil pour afficher votre code d'authentification et vérifier votre identité.\nVous pouvez également utiliser votre code de secours.",
+      "2faUnavailable": "Vous n'avez pas accès à l'authentification à deux facteurs ?\n<ctl>Contactez le support</ctl>.",
+      "6digitCode": "Code d'authentification à 6 chiffres",
+      "notAMember": "Pas encore membre ? <url>Commencez un essai gratuit de {{amount}} jours</url>"
+    },
+    "signup": {
+      "button": "S'inscrire",
+      "tos": "J'accepte les <tos>Conditions générales</tos> et la <pp>Politique de confidentialité</pp>.",
+      "email": "Adresse e-mail",
+      "create": "Créez votre compte",
+      "trial": "Démarrez votre essai gratuit de {{amount}} jours",
+      "noCC": "Aucune carte de crédit requise.",
+      "alreadyAMember": "Déjà membre ? <url>Connectez-vous</url>"
+    },
+    "confirm": {
+      "title": "Vérifiez votre boîte de réception",
+      "linkSent": "Nous avons envoyé un lien de confirmation de compte à {{email}}. Veuillez cliquer sur ce lien pour confirmer votre adresse e-mail.",
+      "spam": "Vous ne voyez pas l'e-mail ? Veuillez vérifier votre dossier de courrier indésirable.",
+      "wrongEmail": "Mauvaise adresse e-mail ? <url>Créez un nouveau compte.</url>"
+    },
+    "verification": {
+      "success": "Votre e-mail a été vérifié avec succès !"
+    },
+    "socialisation": {
+      "authSuccess": "Authentification réussie",
+      "failed": "Échec de l'authentification",
+      "failedDesc": "Une erreur s'est produite lors de l'authentification via un service tiers, veuillez réessayer ou contacter le support.",
+      "successDesc": "Vous êtes maintenant authentifié via un service tiers et pouvez fermer cette page en toute sécurité si elle ne s'est pas fermée automatiquement.",
+      "orSingUpWith": "ou inscrivez-vous avec"
+    },
+    "common": {
+      "signinInstead": "Se connecter plutôt",
+      "signupInstead": "Inscrivez-vous plutôt",
+      "password": "Mot de passe",
+      "noRemember": "Ne pas se souvenir de moi.",
+      "repeat": "Confirmer le mot de passe",
+      "changePassword": "Changer le mot de passe",
+      "hint": "Plus de {{amount}} caractères",
+      "xCharsError": "Le mot de passe doit comporter au moins {{amount}} caractères.",
+      "noMatchError": "Les mots de passe doivent correspondre.",
+      "badEmailError": "Veuillez fournir une adresse e-mail valide.",
+      "passwordTooLong": "Le mot de passe fourni est trop long, la longueur maximale est de {{amount}} caractères",
+      "tosError": "Vous devez accepter nos CGU et notre politique de confidentialité pour utiliser nos services.",
+      "email": "Adresse e-mail",
+      "signin": "Se connecter",
+      "checkLeakedPassword": "Vérifier si le mot de passe a fuité",
+      "checkLeakedPasswordDesc": "Lorsqu'il est activé, nous vérifions votre mot de passe avec la base de données <db>{{database}}</db>. Nous n'envoyons pas votre mot de passe au service. Tout d'abord, nous hachons votre mot de passe (en utilisant SHA1) et n'envoyons que les 5 premiers caractères de ce hachage au service. Le service renvoie tous les mots de passe compromis qui commencent par ces 5 caractères. De notre côté, nous vérifions si l'un d'eux correspond à votre mot de passe. Nous vous affichons un avertissement s'il a déjà été divulgué. Nous ne stockons jamais votre mot de passe en texte clair.",
+      "addedOn": "Ajouté le",
+      "continueWithGoogle": "Continuer avec Google",
+      "continueWithGithub": "Continuer avec GitHub",
+      "continueWithOIDC": "Continuer avec OpenID Connect",
+      "google": "Google",
+      "github": "GitHub",
+      "oidc": "OpenID Connect",
+      "orContinueWith": "Ou continuer avec"
+    }
+  },
+  "profileSettings": {
+    "logoutAll": "Se déconnecter de tous les appareils",
+    "emailChanged": "Pour confirmer la modification de votre adresse e-mail, veuillez cliquer sur le lien dans l’e-mail que nous vous avons envoyé à votre nouvelle adresse e-mail.",
+    "account": "Compte",
+    "general": "Paramètres généraux",
+    "update": "Mettre à jour le profil",
+    "email": "Rapports par e-mail",
+    "timezone": "Préférence de fuseau horaire",
+    "frequency": "À quelle fréquence devons-nous vous envoyer un résumé par e-mail de vos sites web ?",
+    "noLink": "Vous n'avez pas reçu de lien pour confirmer votre adresse e-mail ? Demandez-en un nouveau !",
+    "requestExport": "Demander l'exportation des données",
+    "delete": "Supprimer le compte",
+    "deactivateConfirmation": "Êtes-vous sûr de vouloir désactiver votre compte ?\nToutes vos données seront définitivement supprimées de nos serveurs.\nCette action est irréversible.",
+    "deletionFeedbackLabel": "Pourquoi partez-vous\u0000? (facultatif)",
+    "deletionFeedback": "Nous sommes désolés de vous voir partir, pourriez-vous nous dire pourquoi vous partez afin que nous puissions améliorer notre service ?",
+    "exportConfirmation": "Conformément à l’art. 20 du Règlement général sur la protection des données (RGPD), vous avez le droit de recevoir vos données personnelles que nous stockons. Ce rapport n’inclut pas les données d’événements par projet.\nLe rapport de données sera envoyé à votre adresse e-mail.\nRemarque : vous ne pouvez demander l’exportation des données qu’une seule fois toutes les deux semaines.",
+    "dataExport": "Exportation des données",
+    "aDelete": "Supprimer mon compte",
+    "qDelete": "Supprimer votre compte ?",
+    "weekly": "Hebdomadaire",
+    "monthly": "Mensuel",
+    "never": "Jamais",
+    "quarterly": "Trimestriel",
+    "reportSent": "Le rapport de données RGPD a été envoyé à votre adresse e-mail.",
+    "tryAgainInXDays": "Veuillez réessayer plus tard. Vous ne pouvez demander une exportation RGPD qu'une fois tous les {{amount}} jours.",
+    "updated": "Les paramètres de votre compte ont été mis à jour",
+    "confTimeout": "Un e-mail a déjà été envoyé, vérifiez votre boîte de réception ou réessayez dans quelques minutes",
+    "confSent": "Un lien de confirmation de compte a été envoyé à votre adresse e-mail",
+    "noConfLeft": "Malheureusement, vous avez épuisé vos demandes de confirmation par e-mail.\nVeuillez vérifier que vous pouvez recevoir des e-mails et consulter de nouveau votre dossier SPAM.\nVous pouvez essayer d'utiliser une autre adresse e-mail ou contacter notre service client.",
+    "timezoneDesc": "Ceci correspondra au fuseau horaire dans lequel les données sont affichées. Il est utilisé uniquement à des fins de visualisation.\nAucune donnée ne sera modifiée en fonction de ce paramètre.",
+    "quitProject": "Êtes-vous sûr de vouloir quitter ce projet ?",
+    "quitOrganisation": "Êtes-vous sûr de vouloir quitter cette organisation ?",
+    "quitEntity": "Quitter {{entity}} ?",
+    "shared": "Projets partagés",
+    "receiveLoginNotifications": "Recevoir des notifications de connexion",
+    "organisations": "Organisations",
+    "organisationsTable": {
+      "organisation": "Organisation",
+      "role": "Rôle",
+      "joinedOn": "Date d'adh\u0000sion"
+    },
+    "sharedTable": {
+      "project": "Projet",
+      "role": "Rôle",
+      "joinedOn": "Date d\u001eadh\u000bsion"
+    },
+    "noOrganisations": "Vous ne faites partie d'aucune organisation pour le moment.",
+    "noSharedProjects": "Personne ne partage encore de projet avec vous.",
+    "2fa": "Authentification à deux facteurs (2FA)",
+    "2faEnable": "Activez l'A2F pour renforcer la sécurité de votre compte.",
+    "2faEnableBtn": "Activer l'A2F",
+    "2faDisableBtn": "Désactiver l'A2F",
+    "2faDesc": "Une application d'authentification prenant en charge les mots de passe à usage unique basés sur le temps (TOTP), tels qu'andOTP ou Google Authenticator, peut scanner le code QR ci-dessous pour activer la 2FA sur votre compte Swetrix :",
+    "2faQRAlt": "Impossible de scanner le code QR ?\nUtilisez plutôt cette clé secrète : {{key}}",
+    "enter2faToEnable": "Saisissez votre code à usage unique pour activer l'A2F",
+    "enter2faToDisable": "Entrez votre code à usage unique ou un code de récupération",
+    "yourOneTimeCode": "Votre code à usage unique",
+    "invalid2fa": "Code A2F invalide, veuillez réessayer",
+    "2faRecoveryNote": "Important : Si vous ne pouvez pas utiliser votre application d'authentification (parce que vous avez supprimé l'application ou perdu votre appareil), vous aurez besoin d'un moyen pour accéder à votre compte et désactiver l'A2F.\n\nVous pouvez utiliser ce code de récupération pour désactiver l'A2F. Notez-le et conservez-le dans un endroit sûr et sécurisé.",
+    "2faRecoverySaved": "J'ai enregistré ce code de récupération",
+    "2faEnabled": "L'authentification à deux facteurs est activée sur votre compte.",
+    "2faDisableHint": "Pour désactiver l’authentification à deux facteurs, veuillez saisir votre code à 6 chiffres ou l’un de vos codes de récupération ci-dessous.",
+    "apiKey": "Clé API",
+    "noApiKey": "Vous n'avez pas encore créé de clés API.",
+    "selfhostedNoApiKey": "Vous n'avez pas encore créé de clés API. Vous pouvez le faire dans votre fichier Docker Compose en modifiant la variable d'environnement API_KEY.",
+    "apiKeyWarning": "Traitez votre clé API comme un mot de passe et conservez-la secrète. Ne l'intégrez jamais en dur dans vos programmes, ni ne la partagez avec quiconque.",
+    "addApiKeyBtn": "Générer une clé API",
+    "deleteApiKeyBtn": "Supprimer la clé API",
+    "apiKeyDelete": "Supprimer votre Clé API ?",
+    "apiKeyDeleteConf": "Êtes-vous sûr de vouloir supprimer votre clé API ?\nTous les accès à l’API via cette clé seront désactivés.",
+    "theme": "Thème",
+    "selectTheme": "Choisir thème",
+    "integrations": "Intégrations",
+    "integrationsDesc": "Les intégrations peuvent être utilisées pour connecter vos messageries préférées à Swetrix et recevoir directement des mises à jour telles que des notifications, des rapports ou des alertes.",
+    "integrationsList": {
+      "telegram": "Recevoir des notifications directement dans un bot Telegram.",
+      "slack": "Recevoir des notifications dans n’importe quel canal Slack via webhook.",
+      "discord": "Recevoir des notifications dans n'importe quel canal Discord via un webhook.",
+      "tgHint": "Envoyez un message à <url>{{username}}</url> pour obtenir votre identifiant de chat. Ce bot sera utilisé ultérieurement pour vous envoyer des notifications ou des alertes.",
+      "slackHint": "Nous utilisons les webhooks entrants de Slack pour envoyer des notifications dans vos canaux de communication Slack. Veuillez créer une application Slack et <url>un webhook entrant</url> et le coller dans le champ ci-dessous.",
+      "discordHint": "Nous utilisons les webhooks Discord pour vous envoyer des notifications. Veuillez <url>créer un webhook Discord</url> et le coller dans le champ ci-dessous.",
+      "webhookUrl": "URL du webhook"
+    },
+    "socialisations": "Comptes liés",
+    "socialisationsDesc": "La fonctionnalité Comptes liés vous permet de lier des comptes tiers (comme Google ou Twitter) à votre compte Swetrix et de les utiliser pour vous connecter à Swetrix.",
+    "cantUnlinkSocialisation": "Vous ne pouvez pas dissocier ce compte lié car il a été utilisé pour créer votre compte.",
+    "addIntegration": "Ajouter une intégration",
+    "removeIntegration": "Supprimer l'intégration",
+    "chatID": "ID de chat",
+    "12-hour": "12 heures",
+    "24-hour": "24 heures",
+    "timeFormat": "Format de l'heure",
+    "selectTimeFormat": "Il s'agit du format horaire utilisé pour le graphique ; il sert uniquement à visualiser les données au format 12 heures ou 24 heures.",
+    "captcha": "CAPTCHA",
+    "selectProject": "Sélectionner un projet",
+    "captchaSecretKey": "Clé secrète du CAPTCHA",
+    "generateSecretKey": "Générer une clé secrète",
+    "regenerateSecretKey": "Régénérer la clé secrète",
+    "regenerateSecretKeyTitle": "Régénérer la clé secrète ?",
+    "regenerateSecretKeyMessage": "Êtes-vous sûr de vouloir régénérer votre clé secrète ?\nTous les widgets CAPTCHA existants cesseront de fonctionner et vous devrez les mettre à jour avec la nouvelle clé secrète.",
+    "captchaSecretKeyHint": "Ceci est votre clé secrète, elle est utilisée pour vérifier la réponse CAPTCHA sur votre serveur. Gardez-la secrète et ne la partagez avec personne.",
+    "showVisitorsInTitle": "Afficher les visiteurs en direct dans le titre de la page",
+    "uiSettings": "Paramètres de l'interface utilisateur",
+    "passwordChangeWarningModal": {
+      "title": "Vous êtes sur le point de changer votre mot de passe",
+      "body": "Vous êtes sur le pont de changer votre mot de passe, cela vous déconnectera de tous les appareils (y compris celui-ci) et vous devrez vous reconnecter avec votre nouveau mot de passe."
+    },
+    "referral": {
+      "title": "Programme de parrainage",
+      "desc": "Le programme de parrainage vous permet de gagner de l'argent en invitant de nouveaux utilisateurs à Swetrix.\nVous recevrez une partie des frais d'abonnement payés par l'utilisateur invité et pourrez la retirer sur votre compte PayPal. Pour en savoir plus sur le programme de parrainage, consultez la page de documentation du <url>Programme de Parrainage Swetrix</url>.",
+      "referralLink": "Lien de parrainage",
+      "payoutEmail": "Adresse e-mail pour les paiements de parrainage",
+      "payoutEmailDesc": "Nous enverrons vos paiements de parrainage via PayPal à cette adresse e-mail chaque mois. Vérifiez qu'elle est correcte.",
+      "payoutEmailUpdated": "L'adresse e-mail de paiement a été mise à jour",
+      "yourReferralLink": "Votre lien de parrainage",
+      "referralLinkDesc": "Ceci est votre lien de parrainage, vous pouvez le partager avec vos amis et gagner de l'argent pour chaque utilisateur qui s'inscrit et achète un abonnement payant en l'utilisant.",
+      "generateRefLink": "Générer le lien de parrainage",
+      "referralStats": "Statistiques de parrainage",
+      "activeReferrals": "Parrainages actifs",
+      "noActiveReferrals": "Vous n'avez pas encore de parrainages actifs",
+      "trial": "Parrainages d'essai",
+      "trialDesc": "Utilisateurs en période d'essai que vous avez parrainés",
+      "active": "Parrainages actifs",
+      "activeDesc": "Abonnés payants que vous avez parrainés",
+      "paid": "Payé",
+      "paidDesc": "Montant total qui vous a été versé",
+      "nextPayout": "Prochain versement",
+      "nextPayoutDesc": "Montant que vous recevrez la prochaine fois",
+      "pending": "En attente",
+      "pendingDesc": "Montant en attente de paiement. Il faut {{days}} jours avant que les fonds soient disponibles.",
+      "activeReferralsTable": {
+        "plan": "Niveau de parrainage",
+        "yourCut": "Votre part",
+        "yourCutDesc": "Vous recevrez {{amount}} % des frais d’abonnement payés par l’utilisateur après déduction de tous les frais. Actuellement, notre prestataire de paiement nous facture {{fee}} par transaction.",
+        "registrationDate": "Date d'inscription"
+      }
+    }
+  },
+  "alertsSettings": {
+    "alertCreated": "L'alerte a été créée",
+    "alertUpdated": "L'alerte a été mise à jour",
+    "alertDeleted": "L'alerte a été supprimée"
+  },
+  "organisations": {
+    "create": "Créer une organisation",
+    "organisations": "Organisations",
+    "new": "Nouvelle organisation",
+    "invite": {
+      "title": "Inviter un utilisateur à {{organisation}}",
+      "desc": "Saisissez une adresse e-mail et le rôle de la personne inscrite sur Swetrix que vous souhaitez inviter dans l’organisation. L’invitation expirera dans {{expiresIn}} heures."
+    },
+    "role": {
+      "owner": {
+        "name": "Propriétaire",
+        "desc": "Peut gérer l'organisation et ses membres, ainsi que gérer les projets au sein de l'organisation."
+      },
+      "admin": {
+        "name": "Administrateur",
+        "desc": "Peut gérer l’organisation et ses membres, ainsi que les projets au sein de l’organisation."
+      },
+      "viewer": {
+        "name": "Spectateur",
+        "desc": "Peut uniquement accéder à l'organisation et à ses projets sans pouvoir modifier les paramètres."
+      }
+    },
+    "projects": "Projets",
+    "addProject": "Ajouter un projet",
+    "noProjectsFound": "Aucun projet trouvé dans cette organisation",
+    "modals": {
+      "remove": {
+        "title": "Supprimer {{project}} ?",
+        "message": "Êtes-vous sûr de vouloir supprimer ce projet de l’organisation ? Une fois supprimé, les membres de l’organisation n’auront plus accès à ce projet à moins d’y être ajoutés dans les paramètres du projet."
+      },
+      "addProject": {
+        "title": "Ajouter un projet à {{organisation}}",
+        "message": "Sélectionnez le projet que vous souhaitez ajouter à l’organisation. Il sera disponible pour tous les membres de l’organisation, et les administrateurs de l’organisation pourront gérer les paramètres du projet."
+      },
+      "delete": {
+        "title": "Supprimer {{organisation}} ?",
+        "message": "Êtes-vous sûr de vouloir supprimer cette organisation ?\nToutes les données liées à l'organisation seront supprimées de nos serveurs. Cette action est irréversible."
+      }
+    },
+    "projectOwnedBy": "Ce projet appartient à {{email}}",
+    "delete": "Supprimer l'organisation"
+  },
+  "dashboard": {
+    "gridView": "Vue en grille",
+    "listView": "Affichage en liste",
+    "sortAlphaAsc": "A à Z",
+    "sortAlphaDesc": "Z à A",
+    "sortDateAsc": "Les plus anciens en premier",
+    "sortDateDesc": "Plus récents d'abord",
+    "pageviewsDesc": "Le plus de pages vues",
+    "pageviewsAsc": "Le moins de pages vues",
+    "noProjectsForCriteria": "Aucun projet trouvé pour les critères sélectionnés",
+    "lastVisitDesc": "Les plus récemment visités en premier",
+    "captcha": "CAPTCHA",
+    "newProject": "Nouveau projet",
+    "newFunnel": "Nouvel entonnoir",
+    "reloadPage": "Recharger la page",
+    "newCaptchaProject": "Nouveau projet CAPTCHA",
+    "verifyEmailTitle": "Veuillez vérifier votre adresse e-mail d'abord",
+    "verifyEmailDesc": "Pour commencer à utiliser notre service et à créer vos projets, vous devez d'abord confirmer votre adresse e-mail.\n\nUn lien pour confirmer votre compte a été envoyé à l'adresse e-mail que vous avez fournie lors de l'inscription ; s'il ne vous est pas parvenu, vous pouvez demander à nouveau le lien dans les paramètres de votre compte.",
+    "lowEventsTitle": "Vos événements sont presque épuisés !",
+    "lowEventsDesc": "Vous avez utilisé plus de 85% des événements inclus dans votre forfait pour ce mois-ci.\nCela signifie que si vous atteignez 100% des événements disponibles d'ici la fin du mois, l'accès à votre tableau de bord sera restreint.\nPour éviter cela, nous vous recommandons de mettre à niveau votre forfait sur la page de Facturation.",
+    "accountLocked": "Votre compte a été temporairement suspendu en raison d'un problème de facturation.",
+    "accountLockedTitle": "Compte temporairement suspendu",
+    "eventsXPercUsed": "Vous avez utilisé plus de {{amount}}% des événements disponibles ce mois-ci selon votre forfait.",
+    "noProjects": "Vous n'avez pas encore créé de projets",
+    "createProject": "Créez un nouveau projet ici pour commencer à utiliser notre service",
+    "active": "Actif",
+    "public": "Public",
+    "shared": "Partagé",
+    "disabled": "Désactivé",
+    "pageviews": "Pages vues",
+    "captchaEvents": "Événements CAPTCHA",
+    "firstSeen": "Vu pour la première fois",
+    "lastSeen": "Vue pour la dernière fois",
+    "atFile": "À {{filename}}, ligne {{lineno}}, colonne {{colno}}",
+    "unique": "Vues uniques",
+    "createdAt": "Créé le",
+    "inc": "Augmenté de",
+    "dec": "Diminué de",
+    "liveVisitors": "Visiteurs en temps réel",
+    "xLiveVisitors": "{{amount}} visiteurs en direct",
+    "live": "En direct",
+    "bounceRate": "Taux de rebond",
+    "viewsPerUnique": "Vues par session",
+    "trendlines": "Lignes de tendance",
+    "invitationFor": "Invitation pour {{project}}",
+    "invitationDesc": "Vous êtes invité(e) à rejoindre le projet {{project}}.\nVous pouvez soit accepter l'invitation ici, soit la refuser dans les paramètres de votre compte.",
+    "sessionDuration": "Durée de la session",
+    "cumulativeMode": "Mode cumulatif",
+    "traffic": "Trafic",
+    "performance": "Performances",
+    "funnels": "Entonnoirs",
+    "sessions": "Sessions",
+    "xOccurrences": "Occurrences {{x}}",
+    "errors": "Erreurs",
+    "xPageviews": "{{x}} pages vues",
+    "xCustomEvents": "{{x}} événements personnalisés",
+    "xErrors": "{{x}} erreurs",
+    "alerts": "Alertes",
+    "alertsDesc": "Les alertes automatisées sont un outil puissant qui vous permet d’exécuter des tâches automatiques lorsque des événements spécifiques se produisent. Nous pouvons surveiller votre projet pour détecter automatiquement les pics de trafic et vous avertir via Telegram, Slack ou Discord.",
+    "funnelsDesc": "Entonnoirs est un outil puissant qui vous permet de suivre le taux de conversion de vos utilisateurs à travers une série d’étapes.\nL’analyse fournie par l’entonnoir marketing vous permet de détecter d’éventuels problèmes, d’améliorer votre site Web et d’augmenter votre taux de conversion.",
+    "frontend": "Front-end",
+    "backend": "Back-end",
+    "network": "Réseau",
+    "timing": "Répartition du temps",
+    "timingFull": "Répartition du temps (complète)",
+    "allocation": "Répartition du temps de chargement",
+    "dns": "DNS",
+    "conn": "Connexion",
+    "tls": "Configuration TLS",
+    "ttfb": "Temps jusqu'au premier octet (TTFB)",
+    "domLoad": "Chargement du contenu DOM",
+    "pageLoad": "Temps de chargement de la page",
+    "render": "Rendu du navigateur",
+    "response": "Temps de réponse",
+    "average": "Moyenne",
+    "median": "Médiane",
+    "xPercentile": "{{x}}e percentile"
+  },
+  "alert": {
+    "create": "Créer une alerte",
+    "customEvent": "Nom de l'événement personnalisé",
+    "newErrorsOnly": "Alerte uniquement sur les nouvelles erreurs",
+    "newErrorsOnlyHint": "Si activé, une alerte ne sera déclenchée que lors de la première occurrence d'une erreur spécifique.",
+    "alertOnEveryCustomEvent": "Alerte à chaque événement personnalisé",
+    "alertOnEveryCustomEventHint": "Si activé, une alerte sera déclenchée chaque fois que l’événement personnalisé spécifié se produit.",
+    "add": "Ajouter une alerte",
+    "delete": "Supprimer l'alerte",
+    "noNameError": "Veuillez entrer un nom pour l'alerte.",
+    "queryValueError": "Veuillez entrer le seuil et la valeur de la requête doit être un nombre.",
+    "noIntegration": "Vous n'avez pas encore configuré d'intégration. Créez-en une dans vos <url>paramètres du compte</url>.",
+    "noNotificationChannel": "Vous n’avez pas configuré de canal de notification ; veuillez le configurer pour être notifié lorsqu’une de vos alertes est déclenchée.",
+    "lastTriggered": "Dernier déclenchement",
+    "lastTriggeredOn": "Dernier déclenchement le {{date}}",
+    "notYetTriggered": "Pas encore déclenché",
+    "never": "Jamais",
+    "qDelete": "Supprimer l'alerte ?",
+    "settingsOf": "Paramètres de {{name}}",
+    "deleteHint": "Cette action est irréversible.\nL'alerte et toutes les données qui y sont liées seront supprimées de nos serveurs.",
+    "name": "Nom de l'alerte",
+    "metric": "Métrique de requête",
+    "condition": "Déclencher lorsque la métrique est",
+    "threshold": "Seuil",
+    "time": "Au cours des dernières",
+    "xMinutes": "{{amount}} minutes",
+    "xHours": "{{amount}} heures",
+    "xHour": "{{amount}} heure",
+    "enabled": "Alerte activée",
+    "enabledHint": "Les alertes désactivées ne vous avertiront d'aucun événement.",
+    "conditions": {
+      "greater_than": "Supérieur à",
+      "greater_equal_than": "Plus grand ou égal à",
+      "less_than": "Inférieur à",
+      "less_equal_than": "Inférieur ou égal à"
+    },
+    "metrics": {
+      "page_views": "Pages vues",
+      "unique_page_views": "Sessions uniques",
+      "online_users": "Utilisateurs en ligne",
+      "custom_events": "Événements personnalisés",
+      "errors": "Erreurs"
+    }
+  },
+  "error": {
+    "status": {
+      "active": "Actif",
+      "resolved": "Résolu",
+      "regressed": "Rétrogradé"
+    }
+  },
+  "notFoundPage": {
+    "title": "Page non trouvée",
+    "description": "Désolé, nous n'avons pas trouvé la page que vous recherchez.\nVeuillez vérifier l'URL dans la barre d'adresse et réessayer.",
+    "goHome": "Retour à l'accueil",
+    "support": "Contacter le service client"
+  },
+  "project": {
+    "copy": "Copier",
+    "copied": "Copié !",
+    "stackTraceXFrames": "Pile d'appels ({{x}} cadres)",
+    "metadata": "Métadonnées",
+    "aiDetailsDesc": "Les boutons ci-dessus vous permettent d'obtenir une estimation du trafic que vous pouvez attendre sur une période d'une heure au cours des X prochaines heures.",
+    "search": "Rechercher",
+    "segments": "Segments",
+    "segmentName": "Nom du segment",
+    "addASegment": "Ajouter un segment",
+    "loadMore": "Afficher plus",
+    "unknownCountry": "Pays inconnu",
+    "selectCategory": "Sélectionner une catégorie à filtrer",
+    "selectCategoryOptional": "Sélectionnez une catégorie à filtrer (facultatif)",
+    "customEventsAndMetrics": "Événements et métriques personnalisés (facultatif)",
+    "addAMetric": "Ajouter une métrique",
+    "customEvent": "Événement personnalisé",
+    "removeFilter": "Supprimer le filtre",
+    "toggleFilterToIs": "Modifier le filtre de '{{column}} n'est pas \"{{filter}}\"' à '{{column}} est \"{{filter}}\"'",
+    "toggleFilterToIsNot": "Changer le filtre de '{{column}} est \"{{filter}}\"' à '{{column}} n'est pas \"{{filter}}\"'",
+    "metrics": {
+      "xAvg": "Moyenne de {{x}}",
+      "xTotal": "Total de {{x}}",
+      "metricKey": {
+        "title": "Clé de métrique personnalisée",
+        "description": "Clé de métadonnée à agréger (par exemple «amount»)."
+      },
+      "metricType": {
+        "title": "Type de métrique personnalisé",
+        "description": "Spécifie comment interpréter la valeur de la métrique personnalisée. Par exemple, Décimal convertira \"15.99\" en 15.99, tandis qu’Entier l’interprétera comme 15."
+      },
+      "optinalEventKey": {
+        "title": "Clé d'événement (facultative)",
+        "description": "Clé de métadonnée d'événement personnalisée à filtrer (par exemple, \"currency\")."
+      },
+      "optinalEventValue": {
+        "title": "Valeur de l'événement (facultative)",
+        "description": "Valeur de métadonnée d'événement personnalisée à filtrer (par exemple, \"EUR\")."
+      },
+      "filterNoKV": "Pour \"{{customEventName}}\", agréger \"{{metricKey}}\"",
+      "filterK": "Pour \"{{customEventName}}\" agréger \"{{metricKey}}\" où n'importe quelle clé est \"{{metaKey}}\"",
+      "filterV": "Pour l'événement personnalisé \"{{customEventName}}\", agréger la métrique \"{{metricKey}}\" où une valeur est \"{{metaValue}}\"",
+      "filterKV": "Pour \"{{customEventName}}\", agréger \"{{metricKey}}\" où la clé \"{{metaKey}}\" est \"{{metaValue}}\""
+    },
+    "noSegmentsYet": "Pas encore de segments",
+    "metaValueType": {
+      "decimal": "Décimal",
+      "integer": "Entier",
+      "text": "Texte"
+    },
+    "currentFilters": "Filtres actuellement appliqués",
+    "advancedFilters": "Filtres avancés",
+    "applyFilters": "Appliquer les filtres",
+    "lookingForMore": "Vous en voulez plus ?",
+    "overrideCurrentlyFilters": "Remplacer les filtres actuellement appliqués",
+    "noExist": "Le projet sélectionné n'existe pas",
+    "geo": "Géolocalisation",
+    "browserInfo": "Informations sur le navigateur",
+    "urlInfo": "Informations sur l'URL",
+    "osInfo": "Informations sur le système d'exploitation",
+    "campaigns": "Campagnes",
+    "pageviewX": "<span>Pages vues</span> <value>{{x}}</value>",
+    "eventX": "<span>Événement</span> <value>{{x}}</value>",
+    "errorX": "<span>Erreur</span> <value>{{x}}</value>",
+    "exportData": "Exporter les données",
+    "asCSV": "En tant que CSV",
+    "noEvTitle": "Pas encore d'événements",
+    "noErrorDetails": "Aucun détail d'erreur",
+    "noErrorDesc": "Cette erreur n'existe pas ou ne s'est pas produite dans le délai spécifié.",
+    "noSessionDetails": "Aucun détail de session",
+    "noSessionDesc": "Nous n'avons pas trouvé de session avec l'ID de session spécifié.",
+    "showAll": "Afficher toutes les vues",
+    "trendlineUnique": "Tendance des visiteurs uniques",
+    "backToFunnels": "Retour à la liste des entonnoirs",
+    "backToSessions": "Retour à la liste des sessions",
+    "backToErrors": "Retour à la liste des erreurs",
+    "occurrences": "Occurrences",
+    "visitPage": "Visite : {{page}}",
+    "visitors": "Visiteurs",
+    "events": "Événements",
+    "dropoff": "Abandon",
+    "neverEnteredTheFunnel": "Jamais entré dans le tunnel",
+    "locked": {
+      "title": "Tableau de bord verrouillé",
+      "descExceedingTier": "Ce tableau de bord est verrouillé car votre trafic a dépassé votre forfait.\nPour continuer à utiliser Swetrix et accéder à vos statistiques, vous devez passer à un forfait supérieur adapté à votre utilisation.",
+      "descTialEnded": "Ce tableau de bord est verrouillé car votre période d'essai est terminée.\nPour continuer à utiliser Swetrix et accéder à vos statistiques, vous devez souscrire à l'un de nos forfaits.",
+      "descPaymentFailed": "Ce tableau de bord est verrouillé car un problème est survenu lors de votre dernier paiement d’abonnement à Swetrix.\nPour continuer à utiliser Swetrix et accéder à vos statistiques, vous devez mettre à jour/confirmer vos informations de paiement.",
+      "descSharedProject": "Ce tableau de bord est bloqué en raison d'un problème de facturation du propriétaire du projet.\nPour continuer à utiliser Swetrix et accéder aux statistiques, le problème de facturation doit d'abord être résolu.",
+      "descGenericIssue": "Ce tableau de bord a été verrouillé et n’est actuellement pas disponible. Veuillez revenir plus tard ou contacter le propriétaire du projet pour résoudre le problème.",
+      "descSubCancelled": "Ce tableau de bord est verrouillé car vous avez résilié votre abonnement.\nPour continuer à utiliser Swetrix et accéder à vos statistiques, vous devez disposer d’un abonnement actif.",
+      "resolve": "Nous continuons à comptabiliser vos statistiques et nous n'avons supprimé aucune de vos données. Une fois que vous aurez mis à jour vos informations de paiement, l'accès à votre tableau de bord sera immédiatement rétabli.",
+      "manageSubscription": "Gérer l'abonnement"
+    },
+    "waiting": {
+      "title": "En attente de votre première vue de page",
+      "desc": "Nous attendons votre première page vue ! Si votre intégration est configurée correctement, vous devriez la voir apparaître en moins d'une minute.\n<snippet>Cliquez ici</snippet> pour voir votre code de suivi JavaScript.\nCela ne fonctionne toujours pas ? Essayez de <turl>dépanner</turl> votre intégration ou <curl>contactez-nous</curl> pour obtenir de l'aide avec votre configuration."
+    },
+    "waitingError": {
+      "title": "En attente de votre première erreur... espérons que non :)",
+      "desc": "Nous attendons votre premier événement d'erreur ! Si votre intégration est configurée correctement, vous devriez le voir apparaître en moins d'une minute lorsqu'il se produit.\n<howto>Cliquez ici</howto> pour apprendre à configurer le suivi des erreurs pour votre site web.\nCela ne fonctionne toujours pas ? Essayez de <turl>dépanner</turl> votre intégration ou <curl>contactez-nous</curl> pour obtenir de l'aide avec votre configuration."
+    },
+    "trendlineTotal": "Tendance des pages vues",
+    "noEvContent": "Aucun événement n'a été capturé pour la période spécifiée.\nSi vous n'avez pas encore suivi d'événements, vous pouvez consulter notre <url>Documentation</url> pour intégrer facilement le suivi dans votre application.",
+    "noEventsFiltersDesc": "Aucun événement n'a été capturé pour la période spécifiée ou les filtres appliqués. Veuillez essayer une autre période ou modifier les filtres appliqués.",
+    "noCaptchaEv": "Aucun événement n'a été capturé pour la période spécifiée.\nSi vous n'avez pas encore configuré CAPTCHA, vous pouvez consulter notre <url>Documentation</url> pour l'intégrer facilement dans votre application.",
+    "mapping": {
+      "cc": "Pays",
+      "rg": "Région",
+      "ct": "Ville",
+      "pg": "Page",
+      "host": "Hôte",
+      "lc": "Paramètres régionaux",
+      "ref": "Référent",
+      "dv": "Type d'appareil",
+      "br": "Navigateur",
+      "brv": "Version du navigateur",
+      "os": "Nom du système d'exploitation",
+      "osv": "Version du système d'exploitation",
+      "so": "Source UTM",
+      "me": "Support UTM",
+      "ca": "Campagne UTM",
+      "te": "Terme UTM",
+      "co": "Contenu UTM"
+    },
+    "metamapping": {
+      "ev": {
+        "key": "Clé de l'événement",
+        "value": "Valeur de l’événement",
+        "dynamicKey": "Clé d'événement \"{{key}}\""
+      },
+      "tag": {
+        "key": "Propriété",
+        "value": "Valeur de la propriété",
+        "dynamicKey": "Propriété \"{{key}}\""
+      }
+    },
+    "redactedPage": "Page expurgée",
+    "unknownHost": "Hôte inconnu",
+    "noData": "Aucune donnée à afficher",
+    "overview": "Aperçu",
+    "weeklyStats": "Statistiques hebdomadaires",
+    "statsFor": "Statistiques pour",
+    "event": "Événement",
+    "key": "Clé",
+    "value": "Valeur",
+    "quantity": "Quantité",
+    "conversion": "Conversion",
+    "ratio": "Ratio",
+    "customEv": "Événements personnalisés",
+    "properties": "Propriétés",
+    "property": "Propriété",
+    "noParamData": "Pas encore de données pour ce paramètre",
+    "conflictMetric": "La métrique sélectionnée est en conflit avec une déjà sélectionnée",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "unique": "Visiteurs uniques",
+    "results": "Résultats",
+    "total": "Total des pages vues",
+    "pageviews": "Pages vues",
+    "customEvents": "Événements personnalisés",
+    "errors": "Erreurs",
+    "thisHour": "Cette heure",
+    "all": "Tout le temps",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier",
+    "last24h": "Dernières 24 heures",
+    "lastXDays": "Derniers {{amount}} jours",
+    "lastXWeeks": "Dernières {{amount}} semaines",
+    "lastXMonths": "Derniers {{amount}} mois",
+    "custom": "Date personnalisée",
+    "minute": "Minute",
+    "hour": "Heure",
+    "day": "Jour",
+    "week": "Semaine",
+    "month": "Mois",
+    "year": "Année",
+    "resetFilters": "Réinitialiser les filtres",
+    "exportImgError": "Échec de l'exportation des données en tant qu'image",
+    "codeExample": "Ou insérez le code suivant dans votre site web pour suivre vos événements :",
+    "metricVis": "Visualisation des métriques",
+    "filters": "Filtres",
+    "showResolved": "Afficher les résolus",
+    "resolve": "Résoudre",
+    "markAsActive": "Marquer comme actif",
+    "refreshStats": "Actualiser les statistiques",
+    "refresh": "Actualiser",
+    "resetZoom": "Réinitialiser le zoom",
+    "noEventsForSelectedPeriod": "Il n'y a pas d'événements pour la période sélectionnée.",
+    "barChart": "Graphique en barres",
+    "lineChart": "Graphique en lignes",
+    "settings": {
+      "organisation": "Organisation",
+      "shields": "Boucliers",
+      "access": "Paramètres d'accès",
+      "botsProtectionLevel": {
+        "title": "Niveau de protection contre les bots",
+        "levels": {
+          "off": "Désactivé : nous autorisons tout le trafic entrant",
+          "basic": "Basique : nous détectons les bots en fonction de leur agent utilisateur (Googlebot, Bingbot, curl, etc.)"
+        }
+      },
+      "verify": "Veuillez vérifier votre adresse e-mail d'abord",
+      "updated": "Les paramètres du projet ont été mis à jour",
+      "created": "Le projet a été créé",
+      "pxCharsError": "Le nom du projet ne peut pas dépasser {{amount}} caractères.",
+      "oxCharsError": "La liste des origines autorisées doit être inférieure à {{amount}} symboles.",
+      "noNameError": "Veuillez entrer un nom de projet.",
+      "create": "Créer un nouveau projet",
+      "settings": "Paramètres de",
+      "name": "Nom du projet",
+      "sharableLink": "Lien partageable",
+      "sharableDesc": "Pour partager votre tableau de bord avec d'autres, cette option n'est disponible que si vous le rendez public ou protégé par un mot de passe.",
+      "pid": "ID du projet",
+      "origins": "Origines autorisées",
+      "originsHint": "Une liste d'origines (domaines) autorisées à utiliser le script avec votre ProjectID, séparées par des virgules.\nLaissez vide pour autoriser toutes les origines (paramètre par défaut).\nExemple : cornell.edu, app.example.com, *.gov.ua",
+      "enabled": "Projet activé",
+      "public": "Le tableau de bord est public",
+      "enabledHint": "Les projets désactivés ne compteront aucun nouvel événement ou page vue.\nVous pourrez toujours accéder aux analyses du projet dans le tableau de bord.",
+      "publicHint": "En cochant cette case, toute personne sur Internet (y compris Google) pourra voir le tableau de bord de ce projet.\nSeul l'administrateur du projet peut modifier les paramètres.",
+      "createHint": "*vous pourrez configurer votre projet plus en détail après l'avoir créé",
+      "delete": "Supprimer le projet",
+      "reset": "Réinitialiser le projet",
+      "qDelete": "Supprimer le projet ?",
+      "qReset": "Réinitialiser le projet ?",
+      "deleteHint": "En appuyant sur 'Supprimer le projet', vous comprenez que cette action est irréversible.\nLe projet et toutes les données qui y sont liées seront supprimés de nos serveurs.",
+      "resetHint": "En appuyant sur 'Réinitialiser le projet', vous comprenez que cette action est irréversible.\nLes pages vues et les événements personnalisés du projet seront supprimés de nos serveurs, mais l'identifiant du projet et les autres configurations seront conservés.",
+      "deleted": "Le projet a été supprimé",
+      "projectReset": "Le projet a été réinitialisé",
+      "noPeople": "Aucune personne n'a encore été ajoutée à ce projet.",
+      "removeMember": "Supprimer le membre",
+      "removeConfirm": "Êtes-vous sûr de vouloir arrêter de partager votre projet avec cet utilisateur ?",
+      "removeReportConfirm": "Êtes-vous sûr de vouloir arrêter d'envoyer des rapports de projet à cet utilisateur ?",
+      "removeUser": "Supprimer {{user}} ?",
+      "people": "Personnes",
+      "inviteCoworkers": "Invitez vos collègues",
+      "addARecipient": "Ajouter un destinataire",
+      "addARecipientDesc": "Entrez l'adresse e-mail de la personne à qui vous souhaitez envoyer des rapports. Elle n'a pas nécessairement besoin d'avoir un compte sur Swetrix.\nNous lui enverrons régulièrement les rapports de votre site.",
+      "invite": "Inviter un utilisateur",
+      "inviteTo": "Inviter un utilisateur à {{project}}",
+      "inviteDesc": "Entrez une adresse e-mail et un rôle de la personne avec laquelle vous souhaitez partager votre projet.\nNous les contacterons par e-mail pour leur proposer l'accès au projet.",
+      "inviteExpity": "L'invitation expirera dans {{amount}} heures.",
+      "role": "Rôle",
+      "roles": {
+        "admin": {
+          "name": "Administrateur",
+          "desc": "Peut gérer les paramètres du projet, ajouter/supprimer des membres et inviter de nouveaux utilisateurs.",
+          "shortDesc": "Peut gérer le projet"
+        },
+        "viewer": {
+          "name": "Spectateur",
+          "desc": "A un accès en lecture seule au projet.",
+          "shortDesc": "Peut seulement voir le projet"
+        }
+      },
+      "errorNoRole": "Veuillez sélectionner un rôle.",
+      "ipBlacklist": "IP à mettre sur liste noire",
+      "ipBlacklistHint": "Une liste d'adresses IP à partir desquelles aucune analyse ne sera collectée sur ce projet.\nCette fonctionnalité est utile si vous souhaitez ignorer les analyses de votre IP, par exemple.\nExemple : 172.126.10.16, 192.168.0.1/32, ::1",
+      "transfer": "Transférer le projet",
+      "transferTo": "Transférer le projet",
+      "transferHint": "Vous pouvez transférer le projet '{{name}}' à un autre utilisateur.\nCet utilisateur deviendra le propriétaire du projet et pourra gérer les paramètres du projet, ajouter/supprimer des membres et inviter de nouveaux utilisateurs.\nVous serez assigné au projet en tant qu'administrateur. Cependant, le nouveau propriétaire pourra vous retirer du projet.",
+      "transfereeEmail": "E-mail du destinataire",
+      "reseted": {
+        "selectFilters": "Sélectionner les filtres",
+        "all": "Tout réinitialiser",
+        "allHint": "Toutes les données analytiques liées au projet seront définitivement supprimées de nos serveurs, mais le projet lui-même, ses paramètres et l'ID seront toujours disponibles.",
+        "partially": "Réinitialiser partiellement",
+        "partiallyDesc": "La fonction 'Réinitialiser partiellement' vous permet de réinitialiser les données d'un projet spécifique dans une plage de dates donnée.",
+        "partiallyHint": "Pour réinitialiser les données d'un projet spécifique dans une plage de dates, sélectionnez les dates de début et de fin de la plage et le projet que vous souhaitez réinitialiser.\nVérifiez bien que vous avez sélectionné le bon projet et la bonne plage de dates avant de cliquer sur 'Réinitialiser'.\nUne fois que vous cliquez sur 'Réinitialiser', toutes les données associées au projet sélectionné dans la plage de dates sélectionnée seront définitivement supprimées et ne pourront pas être récupérées.",
+        "viaFilters": "Réinitialiser avec des filtres",
+        "viaFiltersHint": "La fonction 'Réinitialiser via les filtres' vous permet de réinitialiser les données d'un projet spécifique dans une plage de dates donnée et avec des filtres spécifiques.",
+        "filtersPlaceholder": "Sélectionner les filtres",
+        "noFilters": "Aucun filtre sélectionné ou aucune donnée pour le type de filtre sélectionné"
+      },
+      "protected": "Tableau de bord protégé par mot de passe",
+      "protectedHint": "Vous pouvez rendre votre tableau de bord public et protégé par mot de passe. De cette façon, seules les personnes connaissant le mot de passe pourront y accéder.",
+      "password": "Mot de passe du tableau de bord"
+    },
+    "captcha": {
+      "settings": {
+        "general": "Paramètres généraux",
+        "inheritance": "Héritage",
+        "name": "Nom du projet CAPTCHA",
+        "pid": "ID du projet CAPTCHA",
+        "enabled": "CAPTCHA activé",
+        "enabledHint": "Les projets CAPTCHA désactivés ne compteront aucun nouvel événement entrant.\nVous pourrez toujours accéder aux analyses dans le tableau de bord."
+      }
+    },
+    "emails": {
+      "title": "Rapports par e-mail",
+      "description": "Envoyez des rapports par e-mail réguliers à autant de destinataires que vous le souhaitez",
+      "add": "Ajouter un destinataire",
+      "reportFrequency": "Fréquence des rapports"
+    },
+    "page": "Page",
+    "reverse": "Inverser",
+    "userFlow": {
+      "title": "Flux utilisateur",
+      "noData": "Le flux utilisateur n'est pas encore disponible en raison du manque de données, ou vous avez désactivé cette fonctionnalité dans les paramètres du script de suivi"
+    },
+    "noDateRange": "Veuillez sélectionner une plage de dates",
+    "compareDateRangeError": "Cette plage de dates ne peut pas être comparée, veuillez sélectionner une autre plage de dates",
+    "previousPeriod": "Période précédente",
+    "disableCompare": "Désactiver la comparaison",
+    "compare": "Comparer"
+  },
+  "billing": {
+    "title": "Facturation & Plans",
+    "desc": "Il est gratuit de commencer et d'utiliser nos services.\nSi vous avez besoin de gérer plus de trafic, vous devrez probablement mettre à niveau votre plan.\nVoici une liste des plans disponibles. Pas de frais cachés ou autres BS, tout est clair et transparent !",
+    "contact": "Avez-vous plus de {{amount}} millions d'événements par mois ? <url>Contactez-nous</url> pour discuter de vos besoins !",
+    "update": "Mettre à jour les détails de paiement",
+    "nextBillDate": "Prochaine date de facturation :",
+    "nextBillDateIs": "La date de votre prochaine facture est le {{date}}",
+    "trialEnds": "La période d'essai se termine le {{date}}",
+    "cancelSub": "Annuler l'abonnement",
+    "noActiveSubscription": "Vous n'avez pas d'abonnement actif.",
+    "noActiveSubscriptionDescription": "Ne vous inquiétez pas, nous continuons à collecter vos données d'analyse. Mais si vous souhaitez continuer à utiliser Swetrix, veuillez mettre à niveau votre compte vers l'un de nos forfaits d'abonnement.",
+    "inactive": "Inactif",
+    "subscriptionCancelled": "Abonnement annulé",
+    "subscriptionCancelledDescription": "Votre abonnement est actif jusqu'au {{date}}. Après cela, vous ne pourrez plus accéder à vos données d'analyse. Ne vous inquiétez pas, nous continuerons à stocker les événements entrants et les pages vues pour vos projets au cas où vous changeriez d'avis.",
+    "planUsage": "Utilisation du plan",
+    "usageOverview": "Ce mois-ci, vous avez suivi {{tracked}} événements ({{trackedPerc}}%) des {{maxEvents}} événements inclus dans votre plan.",
+    "breakdown": "Répartition par type d'événement :",
+    "pageviews": "Événements de pages vues : {{quantity}} ({{percentage}}%)",
+    "customEvents": "Événements personnalisés : {{quantity}} ({{percentage}}%)",
+    "captcha": "Événements CAPTCHA : {{quantity}} ({{percentage}}%)",
+    "errors": "Événements d'erreur : {{quantity}} ({{percentage}}%)",
+    "gotoUsage": "Aller à l'utilisation du plan",
+    "confirmNewPlan": "Confirmez votre nouveau plan d'abonnement",
+    "previewLoadingError": "Une erreur s'est produite lors du chargement de l'aperçu tarifaire, veuillez réessayer plus tard.\nSi le problème persiste, veuillez nous contacter à <mail>{{email}}</mail>.\nVous pouvez toujours modifier votre forfait, mais vous ne pourrez pas voir l'aperçu tarifaire pour le moment, désolé pour ce désagrément.",
+    "dueNow": "À payer maintenant",
+    "dueNowDescription": "Vous serez facturé au prorata pour les jours restants de la période de facturation en cours.",
+    "negativePayment": "Le « Montant » négatif signifie que vous aurez un solde créditeur de {{currency}}{{dueNowAmount}}. Vous serez facturé {{currency}}0,00 le {{dueNowDate}}. Une fois le solde créditeur épuisé, le montant récurrent de votre facturation sera de {{currency}}{{nextPaymentAmount}} à chaque cycle de votre abonnement.",
+    "nextPayment": "Prochain paiement",
+    "subscription": "Abonnement",
+    "planUsageDesc": "L'utilisation du forfait indique le nombre d'événements (pages vues, événements personnalisés, CAPTCHA complétés) que vous avez utilisés pour le mois en cours.",
+    "xofy": "{{x}} sur {{y}}",
+    "resetDate": "L'utilisation du plan est réinitialisée le premier jour de chaque mois.",
+    "selectPlan": "Sélectionnez un plan d'abonnement pour révéler tout le potentiel de Swetrix.",
+    "changePlan": "Vous pouvez modifier ou annuler votre plan d'abonnement à tout moment ici.",
+    "membersNotification": "Les pages vues, les événements personnalisés et la résolution des CAPTCHA sont pris en compte dans la limite de l'abonnement du propriétaire du compte. Les personnes que vous invitez dans vos projets n'ont pas besoin d'abonnement.",
+    "xMonthsFree": "{{amount}} mois gratuits"
+  },
+  "modals": {
+    "paidFeature": {
+      "title": "Mettez à niveau votre plan pour utiliser cette fonctionnalité",
+      "desc": "Nous nous excusons pour le désagrément, mais vous devez souscrire à un plan payant pour utiliser cette fonctionnalité.\n\nNous réalisons que vous n'êtes peut-être pas encore prêt à acheter un abonnement payant, mais l'acheter vous donnera non seulement accès à cette fonctionnalité, mais aussi à de nombreux autres avantages, tels que l'accès à toutes les autres fonctionnalités payantes, des limites plus élevées sur les visites par mois et le nombre de sites web disponibles, et vous soutiendrez la croissance d'une petite entreprise :)"
+    },
+    "trackingSnippet": {
+      "title": "Ajoutez un code de suivi Swetrix à votre site web",
+      "add": "Ajoutez l'extrait de code suivant dans la section <bsect></bsect> de votre site.",
+      "docs": "Consultez notre <pdocs>documentation</pdocs> pour plus de détails et d'autres guides d'intégration."
+    },
+    "funnels": {
+      "addTitle": "Ajouter un entonnoir",
+      "editTitle": "Modifier l'entonnoir",
+      "name": "Nom de l'entonnoir",
+      "steps": "Étapes de l'entonnoir",
+      "addStep": "Ajouter une étape supplémentaire"
+    },
+    "shortcuts": {
+      "title": "Raccourcis clavier",
+      "timebuckets": "Sélection des plages horaires",
+      "tabs": "Changement d'onglets"
+    }
+  },
+  "pricing": {
+    "title": "Plans tarifaires",
+    "adv": "Commencez gratuitement, pas besoin de carte de crédit.\nLorsque votre entreprise grandit, vous pouvez mettre à niveau votre plan à tout moment.",
+    "currentPlan": "Plan actuel",
+    "subscribe": "S'abonner",
+    "free": "Gratuit",
+    "legacy": "Héritage",
+    "perMonth": "mois",
+    "perYear": "an",
+    "yourPlan": "Votre plan",
+    "downgrade": "Rétrograder",
+    "selectPlan": "Sélectionnez un forfait :",
+    "upgrade": "Mettre à niveau",
+    "whatIncl": "Ce qui est inclus",
+    "monthlyBilling": "Facturation mensuelle",
+    "yearlyBilling": "Facturation annuelle",
+    "switchToMonthly": "Passer à la facturation mensuelle",
+    "frequency": "Fréquence de paiement",
+    "eventPerMonth": "Événements par mois",
+    "switchToYearly": "Passer à la facturation annuelle",
+    "xTrialDaysLeft": "Il reste {{amount}} jours d'essai",
+    "trialEnded": "Essai terminé",
+    "trialEndsToday": "L'essai se termine aujourd'hui",
+    "trialEndsTomorrow": "L'essai se termine demain",
+    "tiers": {
+      "hobby": "Loisir",
+      "freelancer": "Freelance",
+      "startup": "Start-up",
+      "enterprise": "Entreprise",
+      "trial": "Essai gratuit",
+      "upToXEVMo": "Jusqu'à {{amount}} événements par mois",
+      "xEvMo": "{{amount}} événements par mois",
+      "upToXVMo": "Jusqu'à {{amount}} visites par mois",
+      "xVMo": "{{amount}} visites par mois",
+      "xAlertsSingular": "{{amount}} règle d'alerte",
+      "xAlertsPlural": "{{amount}} règles d'alerte",
+      "upToXProjects": "Créer jusqu'à {{amount}} projets",
+      "upToXWebsites": "Ajouter jusqu'à {{amount}} sites web",
+      "xMoDataRetention": "{{amount}} mois de conservation des données",
+      "evXPlanIncl": "Tout ce que le plan {{plan}} inclut",
+      "smallBusiSupport": "En achetant cela, vous soutenez une petite entreprise",
+      "dataExports": "Exportations de données illimitées",
+      "dataOwnership": "Propriété des données à 100%",
+      "dashboards": "Tableaux de bord partagés et publics",
+      "reports": "Rapports par e-mail",
+      "userFlowAnalysis": "Analyse du flux utilisateur"
+    },
+    "downgradeTitle": "Êtes-vous sûr de vouloir rétrograder ?",
+    "downgradeDesc": "Après la rétrogradation, votre plan inclura moins de projets et d'événements disponibles par mois. Si votre site web contient plus de trafic que le plan auquel vous souhaitez rétrograder, cela entraînera le non-stockage de tous les événements dans notre base de données.\nVous pourrez revenir à votre plan actuel à tout moment.\nSi vous avez des questions, vous pouvez toujours nous envoyer un e-mail à {{email}}.",
+    "cancelTitle": "Êtes-vous sûr de vouloir annuler votre abonnement ?",
+    "cancelDesc": "Après l'annulation de votre abonnement, aucun nouvel événement ne sera collecté par Swetrix pour vos projets.\nVous pourrez revenir à votre plan actuel à tout moment.\nSi vous avez des questions, vous pouvez toujours nous envoyer un e-mail à {{email}}."
+  },
+  "contact": {
+    "description": "Vous pouvez nous contacter à <mail>{{email}}</mail>, nous envoyer un tweet sur <twitter>{{twitterHandle}}</twitter> ou échanger avec notre communauté <discord>Discord</discord>. Nous nous efforçons de répondre dès que possible, généralement dans la journée.",
+    "docs": {
+      "title": "Documentation",
+      "desc": "Découvrez comment intégrer Swetrix dans votre application et trouvez les réponses aux questions les plus fréquentes"
+    },
+    "demo": {
+      "title": "Réservez un appel de démonstration",
+      "desc": "Réservez une démonstration avec notre équipe pour voir comment Swetrix peut résoudre vos problèmes"
+    }
+  },
+  "beta": {
+    "title": "Bêta",
+    "description": "Cette fonctionnalité est en phase Bêta. Utilisez-la avec prudence car il peut y avoir des effets secondaires."
+  },
+  "open": {
+    "desc": "Swetrix est une Startup Ouverte, nous partageons nos métriques, telles que les revenus, les pertes, le nombre d'utilisateurs, etc. avec le public.",
+    "updated": "Cette page est mise à jour régulièrement.",
+    "finance": {
+      "title": "Métriques financières",
+      "desc": "Nos métriques financières, telles que les revenus, les pertes, etc."
+    },
+    "usage": {
+      "title": "Métriques d'utilisation",
+      "desc": "Nos métriques d'utilisateurs, telles que le nombre d'utilisateurs actifs, les sites web connectés.",
+      "live": "Vous pouvez voir nos métriques en direct sur notre <livedemo>tableau de bord public</livedemo>. Vous pouvez également rendre vos propres tableaux de bord Swetrix publics et les ajuster à vos besoins."
+    }
+  },
+  "titles": {
+    "recovery": "Récupération de compte",
+    "signin": "Se connecter",
+    "signup": "S'inscrire",
+    "verification": "Vérification de l'email",
+    "invitation": "Invitation à un projet partagé",
+    "profileSettings": "Paramètres du profil",
+    "dashboard": "Tableau de bord",
+    "organisations": "Organisations",
+    "docs": "Documentation",
+    "billing": "Facturation",
+    "contact": "Contact",
+    "changelog": "Journal des modifications",
+    "main": "Analyse open-source ultime pour satisfaire tous vos besoins",
+    "socialisation": "Comptes liés",
+    "open": "Startup ouverte",
+    "passwordProtected": "Ce projet est protégé par mot de passe",
+    "confirm": "Vérifiez votre boîte de réception",
+    "performance": "Contrôle des performances de l'utilisateur final afin de fournir des sites web rapides",
+    "errors": "Outil de suivi des erreurs des utilisateurs finaux pour offrir des expériences sans bug",
+    "forMarketers": "Pour les marketeurs",
+    "forSmbs": "Pour les petites entreprises",
+    "forStartups": "Pour les startups",
+    "featureFlags": "Drapeaux de fonctionnalités"
+  },
+  "header": {
+    "startForFree": "Commencer gratuitement",
+    "switchTheme": "Changer de thème",
+    "dark": "Sombre",
+    "light": "Clair",
+    "signedInAs": "Connecté en tant que",
+    "watchDemo": "Voir la démo",
+    "contactSales": "Contacter le service commercial",
+    "solutions": {
+      "title": "Solutions",
+      "analytics": {
+        "title": "Analyses",
+        "desc": "Suivez le trafic de votre site dans le respect de la vie privée"
+      },
+      "errors": {
+        "title": "Suivi des erreurs",
+        "desc": "Offrez des expériences sans bugs à vos utilisateurs"
+      },
+      "captcha": {
+        "title": "CAPTCHA",
+        "desc": "Protégez votre site contre les robots avec un captcha axé sur la confidentialité"
+      },
+      "performance": {
+        "title": "Surveillance des performances",
+        "desc": "Analysez les métriques clés de vitesse de vos sites"
+      }
+    }
+  },
+  "exitIntentPopup": {
+    "freeTrial": "Essai gratuit",
+    "title": "Analyse d'audience sans cookies",
+    "desc": "Swetrix vous aide à comprendre votre audience et à suivre votre trafic sans compromettre la vie privée de vos utilisateurs."
+  },
+  "footer": {
+    "description": "Swetrix est une plateforme d'analyse puissante qui respecte la vie privée des utilisateurs.",
+    "madeInHostedIn": "Fabriqué dans <0></0> / <1></1>, hébergé dans <2></2>",
+    "support": "Assistance",
+    "company": "Entreprise",
+    "legal": "Support & Légal",
+    "copy": "Swetrix Analytics. Tous droits réservés.",
+    "contact": "Contact",
+    "pp": "Politique de Confidentialité",
+    "tos": "Conditions de Service",
+    "blog": "Blog",
+    "utm": "Générateur UTM",
+    "billing": "Facturation",
+    "pricing": "Tarification",
+    "docs": "Documentation",
+    "guides": "Guides",
+    "privacy": "Confidentialité",
+    "data-policy": "Politique de données",
+    "cookie": "Politique de Cookies",
+    "terms": "Conditions",
+    "status": "Statut",
+    "donate": "Faire un don",
+    "changelog": "Journal des modifications",
+    "captcha": "CAPTCHA",
+    "open": "Startup ouverte",
+    "about": "À propos de nous",
+    "features": "Fonctionnalités",
+    "imprint": "Mention légale"
+  }
+}

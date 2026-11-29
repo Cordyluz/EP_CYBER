@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "moduleResolution": "node",
+    "target": "ES2020",
+    "module": "ESNext",
+    "lib": ["ES2020", "DOM"],
+    "strict": true,
+    "sourceMap": true,
+    "declaration": true,
+    "outDir": "dist/esnext",
+    "baseUrl": ".",
+    "paths": {
+      "@rrweb/record": ["src/types/rrweb-shim.d.ts"]
+    },
+    "types": []
+  },
+  "include": ["src"]
+}

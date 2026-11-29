@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EP2 — Relatório Técnico (CVE-2025-59304 e CVE-2025-1647)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm 14mm 15mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 10.2pt;
+      line-height: 1.46;
+    }
+
+    @media screen {
+      body {
+        max-width: 210mm;
+        margin: 18px auto;
+        padding: 12mm;
+        box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+        border-radius: 6px;
+      }
+    }
+
+    .doc-header {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-top: 5px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+
+    .doc-inst {
+      font-size: 9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #1d4ed8;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 4px 0 8px 0;
+      font-size: 17pt;
+      line-height: 1.25;
+      color: #0f172a;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 16px;
+      font-size: 9.2pt;
+      color: #334155;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+    }
+
+    h2 {
+      font-size: 13pt;
+      color: #0f172a;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin: 16px 0 8px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 10.8pt;
+      color: #1e3a8a;
+      margin: 12px 0 5px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 7px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 5px 0 9px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+      text-align: justify;
+    }
+
+    code {
+      font-family: "Consolas", "Cascadia Code", "Courier New", monospace;
+      font-variant-ligatures: none;
+      font-size: 8.8pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 3px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .code-block {
+      font-family: "Consolas", "Cascadia Code", "Courier New", monospace;
+      font-variant-ligatures: none;
+      font-size: 8.4pt;
+      line-height: 1.4;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 7px 0 10px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .cl {
+      white-space: pre-wrap;
+      padding: 1px 4px;
+      border-radius: 2px;
+      min-height: 1.35em;
+    }
+
+    .hl-bad {
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 700;
+    }
+
+    .hl-add {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+    }
+
+    .hl-warn {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 9pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .callout {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .callout-warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      border-left-color: #b45309;
+    }
+
+    .placeholder-box {
+      border: 2px dashed #1d4ed8;
+      background: #eff6ff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 8px 0 12px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .placeholder-title {
+      font-weight: 700;
+      color: #1e40af;
+      margin-bottom: 5px;
+      font-size: 9.6pt;
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .evidence-slot {
+      border: 1.5px dashed #94a3b8;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 8.6pt;
+      color: #475569;
+    }
+
+    .figure-card {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 7px 9px;
+      margin: 8px 0 10px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .figure-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+    }
+
+    .figure-caption {
+      font-size: 8.6pt;
+      color: #334155;
+      margin-top: 5px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="doc-header">
+    <div class="doc-inst">Universidade de São Paulo — Instituto de Matemática, Estatística e Ciência da Computação (IME-USP)</div>
+    <h1>EP2 — Análise de Vulnerabilidades de Segurança (CVE-2025-59304 e CVE-2025-1647)</h1>
+    <div class="meta-grid">
+      <div><strong>Disciplina:</strong> MAC0696 / MAC6988 — Cibersegurança e Privacidade (2026)</div>
+      <div><strong>Docentes:</strong> Prof. Fabio Kon, Prof. Alfredo Goldman e Lucas Asperti</div>
+      <div><strong>Integrantes:</strong> Rafael Lombardi, Bianca Galvão e Felipe Cordeiro</div>
+      <div><strong>Data de Entrega:</strong> 09/12/2026</div>
+    </div>
+  </header>
+
+  <h2>1. Introdução</h2>
+  <p>
+    Este relatório apresenta o estudo técnico aprofundado de duas vulnerabilidades de segurança distintas descobertas em 2025 em camadas diferentes da pilha de software moderna: uma falha crítica de manipulação de caminhos no <strong>backend</strong> (API NestJS/TypeScript) e uma falha de sanitização no <strong>frontend</strong> (biblioteca de interface Bootstrap 3). Para cada caso, examinamos a arquitetura do componente afetado, a análise de causa raiz (<em>Root Cause Analysis — RCA</em>) diretamente no código-fonte, o mecanismo conceitual de impacto, as mitigações paliativas (<em>workarounds</em>) aplicáveis antes da atualização e as correções definitivas.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Critério</th>
+        <th>Vulnerabilidade 1 (<code>CVE-2025-59304</code>)</th>
+        <th>Vulnerabilidade 2 (<code>CVE-2025-1647</code>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Software / Componente</strong></td>
+        <td>Swetrix Web Analytics API (<code>Swetrix/swetrix-api</code>)</td>
+        <td>Bootstrap Frontend Framework (<code>twbs/bootstrap</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>Camada de Software</strong></td>
+        <td>Backend / API (Node.js, NestJS, TypeScript)</td>
+        <td>Frontend / UI (JavaScript no navegador, jQuery)</td>
+      </tr>
+      <tr>
+        <td><strong>Classificação (CWE)</strong></td>
+        <td><code>CWE-22</code> (<em>Path Traversal</em>)</td>
+        <td><code>CWE-79</code> (<em>Cross-Site Scripting — XSS</em>)</td>
+      </tr>
+      <tr>
+        <td><strong>Versões Afetadas</strong></td>
+        <td><code>&lt;= 3.1.1</code> (anteriores ao commit <code>7d8b972</code>)</td>
+        <td><code>&gt;= 3.4.1</code> e <code>&lt; 4.0.0</code> (linha 3.x em <em>End-of-Life</em>)</td>
+      </tr>
+      <tr>
+        <td><strong>Severidade (CVSS v3.1)</strong></td>
+        <td><code>9.8</code> Crítica (<code>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code>)</td>
+        <td><code>5.6</code> Média (<code>AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>Descoberta / CNA</strong></td>
+        <td>DepthFirst Security (PR #397)</td>
+        <td>Johan Carlsson (<code>joaxcar</code>) / CNA HeroDevs</td>
+      </tr>
+      <tr>
+        <td><strong>Status da Correção</strong></td>
+        <td>Patch oficial mergeado (<code>f2e89a862</code> / <code>7d8b972</code>)</td>
+        <td>EOL oficial; mitigação via HeroDevs NES <code>3.4.7</code> ou upgrade para v4/v5</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. <code>CVE-2025-59304</code> — Swetrix Web Analytics API (<em>Path Traversal</em>)</h2>
+
+  <h3>2.1 Descrição do Serviço e Arquitetura</h3>
+  <p>
+    O <strong>Swetrix</strong> é uma plataforma open-source de <em>Web Analytics</em> voltada à privacidade, concebida como alternativa ao Google Analytics. Seu backend (<code>Swetrix/swetrix-api</code>) utiliza <strong>NestJS</strong> (TypeScript) sobre Node.js. Na edição <em>Cloud</em> (<code>backend/apps/cloud</code>), existe um módulo de <strong>Marketplace de Extensões</strong> no qual usuários autenticados submetem e atualizam extensões enviando imagens e scripts via requisições HTTP <code>multipart/form-data</code>. Para abstrair o armazenamento, a API recebe o arquivo em memória, grava-o temporariamente em <code>os.tmpdir()</code>, envia um stream ao CDN externo e remove o arquivo local.
+  </p>
+
+  <h3>2.2 Root Cause Analysis (RCA) no Código-Fonte</h3>
+  <p>O fluxo do dado controlado pelo cliente percorre três camadas da aplicação:</p>
+  <ol>
+    <li>
+      <strong>Controller (<code>backend/apps/cloud/src/marketplace/extensions/extensions.controller.ts</code>):</strong>
+      as rotas <code>POST /extensions</code> (<code>@Post()</code> na linha 387, método <code>createExtension</code> na linha 390) e <code>PATCH /extensions/:extensionId</code> (<code>@Patch(':extensionId')</code> na linha 410, método <code>updateExtension</code> na linha 413) utilizam o decorator <code>@FormDataRequest()</code> (linhas 389 e 412) do pacote <code>nestjs-form-data</code>. Esse decorator expõe cada arquivo em <code>file.originalName</code> (diferente do <code>originalname</code> do Multer puro), preservando exatamente o valor do cabeçalho <code>Content-Disposition</code>. Ambas as rotas exigem <code>@Auth([UserType.CUSTOMER, UserType.ADMIN])</code> (linhas 388 e 411).
+    </li>
+    <li>
+      <strong>Service (<code>backend/apps/cloud/src/marketplace/extensions/extensions.service.ts</code>):</strong>
+      ao processar <code>mainImage</code>, <code>additionalImages</code> e <code>extensionScript</code>, o serviço repassa os objetos diretamente a <code>this.cdnService.uploadFile(...)</code> nas linhas <strong>189</strong>, <strong>195</strong>, <strong>202</strong>, <strong>239</strong>, <strong>276</strong> e <strong>280</strong>, sem validar o nome de arquivo.
+    </li>
+    <li>
+      <strong>Ponto Exato da Falha (<code>backend/apps/cloud/src/marketplace/cdn/cdn.service.ts</code>, commit <code>50b23bbdf</code>, linhas 21–43):</strong>
+    </li>
+  </ol>
+
+  <div class="code-block">
+    <div class="cl">async uploadFile(file: any): Promise&lt;{ filename: string }&gt; {</div>
+    <div class="cl">  try {</div>
+    <div class="cl hl-bad">    const filePath = `${tmpdir()}/${file.originalName}`</div>
+    <div class="cl hl-bad">    await writeFile(filePath, file.buffer)</div>
+    <div class="cl"> </div>
+    <div class="cl">    const form = new FormData()</div>
+    <div class="cl">    form.append('token', this.configService.get('CDN_ACCESS_TOKEN'))</div>
+    <div class="cl">    form.append('file', createReadStream(filePath))</div>
+    <div class="cl">    const { data } = await this.httpService.axiosRef.post('file', form, {</div>
+    <div class="cl">      headers: { 'Content-Type': 'multipart/form-data' },</div>
+    <div class="cl">    })</div>
+    <div class="cl"> </div>
+    <div class="cl hl-warn">    await unlink(filePath)</div>
+    <div class="cl">    return data</div>
+    <div class="cl">  } catch (error) {</div>
+    <div class="cl">    console.error(error)</div>
+    <div class="cl">    throw new InternalServerErrorException('Failed to upload extension to the CDN.')</div>
+    <div class="cl">  }</div>
+    <div class="cl">}</div>
+  </div>
+
+  <ul>
+    <li><strong>Concatenação direta (CWE-22):</strong> na linha 23, <code>${tmpdir()}/${file.originalName}</code> não remove separadores (<code>/</code> ou <code>\</code>), não bloqueia sequências <code>../</code> e não verifica confinamento via <code>path.resolve()</code>.</li>
+    <li><strong>Escrita arbitrária:</strong> na linha 24, <code>writeFile(filePath, file.buffer)</code> grava os bytes enviados pelo cliente no caminho resolvido pelo sistema operacional.</li>
+    <li><strong>Ausência de <code>finally</code>:</strong> <code>await unlink(filePath)</code> (linha 35) está dentro do <code>try</code>; qualquer erro ao contatar o CDN faz a execução saltar para o <code>catch</code>, deixando o arquivo persistido no disco.</li>
+  </ul>
+
+  <div class="callout callout-warn">
+    <strong>Nuance de Autenticação vs. CVSS:</strong> embora a NVD publique score CVSS v3.1 <code>9.8</code> com <code>PR:N</code>, no código-fonte de produção as rotas exigem autenticação <code>UserType.CUSTOMER</code>. Em instâncias com autocadastro de clientes habilitado, a barreira de acesso permanece baixa.
+  </div>
+
+  <h3>2.3 Impacto Conceitual e Escalada para RCE</h3>
+  <p>
+    Por ocorrer em uma operação de escrita, a falha <code>CWE-22</code> permite que um cliente autenticado escape do diretório temporário (<code>tmpdir()</code>) e grave conteúdo arbitrário em qualquer caminho onde o processo Node.js possua permissão de escrita. Em implantações nas quais o processo executa como <code>root</code> ou detém permissão de escrita sobre arquivos da própria aplicação, scripts de inicialização ou módulos carregáveis, a sobrescrita de código executável escala para <strong>Execução Remota de Código (RCE)</strong> no próximo carregamento ou reinicialização do serviço.
+  </p>
+
+  <h3>2.4 Mitigações Paliativas (Workarounds)</h3>
+  <ul>
+    <li><strong>Regras de WAF / Proxy Reverso:</strong> inspecionar o cabeçalho <code>Content-Disposition</code> nas rotas <code>/extensions</code> e rejeitar nomes que contenham <code>..</code>, <code>/</code>, <code>\</code> ou equivalentes codificados (<code>%2e%2e</code>, <code>%2f</code>, <code>%5c</code>).</li>
+    <li><strong>Princípio do Menor Privilégio:</strong> executar o runtime Node.js com usuário dedicado não-root (<code>USER node</code>), mantendo <code>/app</code>, <code>dist/</code> e <code>node_modules/</code> somente leitura.</li>
+    <li><strong>Filesystem Read-Only:</strong> configurar o container com <code>read_only: true</code>, restringindo escrita apenas a <code>/tmp</code> via <code>tmpfs</code> com flags <code>noexec,nosuid,nodev</code>.</li>
+    <li><strong>Desativação Temporária da Rota:</strong> restringir ou desabilitar o endpoint de upload do Marketplace no gateway até a implantação da correção.</li>
+  </ul>
+
+  <h3>2.5 Análise do Patch Definitivo (<code>f2e89a862</code> / <code>7d8b972</code>)</h3>
+  <p>
+    O patch oficial foi submetido pela equipe <strong>DepthFirst Security</strong> no <strong>PR #397</strong> (commit <code>f2e89a862</code>, mergeado no commit <code>7d8b972</code> por Andrii Romasiun em 28/08/2025):
+  </p>
+  <div class="code-block">
+    <div class="cl">--- a/backend/apps/cloud/src/marketplace/cdn/cdn.service.ts</div>
+    <div class="cl">+++ b/backend/apps/cloud/src/marketplace/cdn/cdn.service.ts</div>
+    <div class="cl hl-add">+import { extname } from 'path'</div>
+    <div class="cl hl-add">+import { v4 as uuidv4 } from 'uuid'</div>
+    <div class="cl">...</div>
+    <div class="cl">   async uploadFile(file: any): Promise&lt;{ filename: string }&gt; {</div>
+    <div class="cl">     try {</div>
+    <div class="cl hl-bad">-      const filePath = `${tmpdir()}/${file.originalName}`</div>
+    <div class="cl hl-add">+      // Generate a safe filename using UUID to prevent path traversal attacks</div>
+    <div class="cl hl-add">+      const fileExtension = extname(file.originalName || '')</div>
+    <div class="cl hl-add">+      const safeFilename = `${uuidv4()}${fileExtension}`</div>
+    <div class="cl hl-add">+      const filePath = `${tmpdir()}/${safeFilename}`</div>
+    <div class="cl">       await writeFile(filePath, file.buffer)</div>
+  </div>
+  <p>
+    <strong>Por que resolve a causa raiz:</strong> o nome fornecido pelo cliente é descartado e substituído por um identificador aleatório <code>uuidv4()</code>, enquanto <code>path.extname()</code> extrai exclusivamente a extensão após o último separador de diretório, eliminando qualquer sequência <code>../</code> e confinando a escrita a <code>tmpdir()</code>. Como <strong>defesa em profundidade adicional</strong>, recomenda-se mover <code>await unlink(filePath)</code> para um bloco <code>finally</code> e validar o caminho resultante com <code>path.join()</code> + <code>path.resolve()</code>.
+  </p>
+
+  <h3>2.6 Evidências do Ambiente Local e PoC (<code>lab/server.ts</code> e <code>poc/poc.ps1</code>)</h3>
+  <p>
+    O laboratório local executa os commits reais <code>50b23bbdf</code> (porta <code>:8080</code>) e <code>7d8b972</code> (porta <code>:8081</code>) da classe <code>CdnService</code>. Por transparência acadêmica, o wrapper <code>lab/server.ts</code> inclui dois controles exclusivos do ambiente offline de demonstração (inexistentes no Swetrix em produção): o endpoint <code>/lab/cdn-fail</code> (simula falha do CDN para evidenciar a ausência de <code>finally</code>) e <code>express.static('/app')</code> (permite visualizar no navegador quando um arquivo escapa de <code>/tmp</code> para <code>/app</code>). O script <code>poc/poc.ps1</code> (autoria do trio com base na análise pública da DepthFirst Security) automatiza a comparação local entre ambas as portas, conforme evidenciado nas Figuras 1 a 4.
+  </p>
+
+  <figure class="figure-card">
+    <img src="../figures/Captura%20de%20tela%202026-11-28%20232926.png" alt="Containers Docker ativos e /health em 8080 e 8081" style="max-height: 44mm;" />
+    <figcaption class="figure-caption"><strong>Figura 1:</strong> Containers isolados ativos via <code>docker compose ps</code> e verificação de <code>/health</code> nas portas <code>:8080</code> (vulnerável) e <code>:8081</code> (corrigido).</figcaption>
+  </figure>
+
+  <figure class="figure-card">
+    <img src="../figures/Captura%20de%20tela%202026-11-28%20233208.png" alt="Script poc/poc.ps1 em tema claro" style="max-height: 112mm; width: auto; max-width: 100%; margin: 0 auto;" />
+    <figcaption class="figure-caption"><strong>Figura 2:</strong> Código-fonte completo do script local <code>poc/poc.ps1</code> em tema claro, executando o envio idêntico contra <code>:8080</code> (Fase 1) e <code>:8081</code> (Fase 2).</figcaption>
+  </figure>
+
+  <figure class="figure-card">
+    <img src="../figures/Captura%20de%20tela%202026-11-28%20233957.png" alt="Evidência no container vulnerável :8080" style="max-height: 76mm; width: auto; max-width: 100%; margin: 0 auto;" />
+    <figcaption class="figure-caption"><strong>Figura 3:</strong> Execução no container vulnerável (<code>:8080</code>, commit <code>50b23bbdf</code>): arquivo gravado em <code>/app/pwned.html</code> fora de <code>/tmp</code> (esquerda) e servido no navegador (direita).</figcaption>
+  </figure>
+
+  <figure class="figure-card">
+    <img src="../figures/Captura%20de%20tela%202026-11-28%20234121.png" alt="Validação no container corrigido :8081" style="max-height: 76mm; width: auto; max-width: 100%; margin: 0 auto;" />
+    <figcaption class="figure-caption"><strong>Figura 4:</strong> Validação no container corrigido (<code>:8081</code>, commit <code>7d8b972</code>): ausência em <code>/app</code> (<code>NOT FOUND -&gt; patch worked</code>), confinamento com UUID em <code>/tmp</code> e resposta HTTP <code>404</code> no navegador.</figcaption>
+  </figure>
+
+  <h2>3. <code>CVE-2025-1647</code> — Bootstrap 3.4.1 (<em>Cross-Site Scripting</em> via <em>DOM Clobbering</em>)</h2>
+
+  <h3>3.1 Descrição do Componente e Contexto</h3>
+  <p>
+    O <strong>Bootstrap</strong> é um dos frameworks frontend mais utilizados da web para estilização CSS e componentes JavaScript baseados em jQuery. Embora a ramificação <strong>3.x</strong> (cuja última versão open-source foi a <code>3.4.1</code>) tenha atingido o fim oficial de suporte (<em>End-of-Life — EOL</em>) em julho de 2019, ela ainda permanece embarcada em numerosas aplicações corporativas legadas. A vulnerabilidade <strong>CVE-2025-1647</strong> (CVSS v3.1 <code>5.6</code>, descoberta por Johan Carlsson / <code>joaxcar</code>, CNA HeroDevs) afeta o Bootstrap da versão <code>3.4.1</code> até versões anteriores à <code>4.0.0</code>, especificamente nos componentes <strong>Tooltip</strong> e <strong>Popover</strong>.
+  </p>
+
+  <h3>3.2 Root Cause Analysis (RCA) no Código-Fonte</h3>
+  <p>
+    Os componentes <em>Tooltip</em> e <em>Popover</em> permitem renderizar marcação HTML quando configurados com <code>data-html="true"</code> (ou <code>html: true</code> via JavaScript) a partir dos atributos <code>title</code> e <code>data-content</code>. Para mitigar XSS nessa configuração, o Bootstrap 3.4.1 utiliza a função interna <code>sanitizeHtml</code> em <code>js/tooltip.js</code> (também herdada pelo <code>popover.js</code>), que filtra elementos com base em uma <em>allowlist</em> usando <code>document.implementation.createHTMLDocument</code>:
+  </p>
+
+  <div class="code-block">
+    <div class="cl">// Padrão vulnerável presente em sanitizeHtml no Bootstrap 3.4.1 (js/tooltip.js)</div>
+    <div class="cl">function sanitizeHtml(unsafeHtml, whiteList, sanitizeFn) {</div>
+    <div class="cl">  if (unsafeHtml.length === 0) return unsafeHtml</div>
+    <div class="cl">  if (sanitizeFn &amp;&amp; typeof sanitizeFn === 'function') return sanitizeFn(unsafeHtml)</div>
+    <div class="cl"> </div>
+    <div class="cl hl-bad">  // FALHA (Fail-Open): se document.implementation ou createHTMLDocument parecer ausente</div>
+    <div class="cl hl-bad">  // ou tiver sido sobrescrito, a função retorna o HTML bruto sem sanitização!</div>
+    <div class="cl hl-bad">  if (!document.implementation || !document.implementation.createHTMLDocument) {</div>
+    <div class="cl hl-bad">    return unsafeHtml</div>
+    <div class="cl hl-bad">  }</div>
+    <div class="cl"> </div>
+    <div class="cl">  var createdDocument = document.implementation.createHTMLDocument('sanitization')</div>
+    <div class="cl">  createdDocument.body.innerHTML = unsafeHtml</div>
+    <div class="cl">  // ... percorre os nós e remove tags/atributos fora da whiteList ...</div>
+    <div class="cl">  return createdDocument.body.innerHTML</div>
+    <div class="cl">}</div>
+  </div>
+
+  <ul>
+    <li><strong><em>DOM Clobbering</em> sobre <code>document.implementation</code>:</strong> navegadores permitem que determinados elementos HTML com atributos <code>name</code> ou <code>id</code> (como elementos nomeados <code>implementation</code>) criem propriedades diretamente em <code>document</code>, sombreando a API nativa <code>DOMImplementation</code>.</li>
+    <li><strong>Comportamento <em>Fail-Open</em>:</strong> quando <code>document.implementation</code> é sombreado por um nó DOM comum, a propriedade <code>createHTMLDocument</code> torna-se indefinida. A verificação condicional avalia como verdadeira e executa <code>return unsafeHtml</code>, desativando silenciosamente toda a filtragem da <em>allowlist</em> antes de o conteúdo ser inserido via jQuery <code>.html()</code>.</li>
+  </ul>
+
+  <h3>3.3 Impacto Conceitual</h3>
+  <p>
+    Em páginas legadas que utilizam Bootstrap <code>3.4.1</code> com <code>data-html="true"</code> em <em>Tooltips</em> ou <em>Popovers</em> alimentados por dados controláveis por terceiros, e onde exista possibilidade de injeção de marcação HTML simples que gere colisão de nomes no DOM, o mecanismo de <em>DOM Clobbering</em> contorna o sanitizador interno. Durante a interação do usuário com o componente, o navegador passa a interpretar a marcação não filtrada no contexto da origem da aplicação (<code>CWE-79</code>), viabilizando leitura de informações sensíveis expostas ao DOM e execução de ações autenticadas em nome da vítima.
+  </p>
+
+  <h3>3.4 Mitigações Paliativas (Workarounds)</h3>
+  <ul>
+    <li><strong>Manter <code>html: false</code> (padrão seguro):</strong> desabilitar <code>data-html="true"</code> sempre que <code>title</code> ou <code>data-content</code> puderem conter entradas fornecidas por usuários, exibindo o conteúdo como texto puro.</li>
+    <li><strong>Sanitização externa com <code>sanitizeFn</code>:</strong> fornecer explicitamente uma função customizada nas opções do Tooltip/Popover delegando a limpeza para uma biblioteca dedicada e resistente a <em>DOM Clobbering</em> (como <strong>DOMPurify</strong>).</li>
+    <li><strong>Content Security Policy (CSP) restritiva:</strong> aplicar cabeçalhos CSP sem <code>'unsafe-inline'</code> e baseados em <em>nonces</em> ou <em>hashes</em> para bloquear a execução de scripts inline no navegador.</li>
+    <li><strong>Prefixação ou remoção de <code>name</code>/<code>id</code>:</strong> em conteúdos HTML submetidos por usuários, sanitizar atributos <code>name</code> e <code>id</code> antes da renderização para evitar sombreamento de propriedades nativas de <code>document</code> e <code>window</code>.</li>
+  </ul>
+
+  <h3>3.5 Correção Definitiva</h3>
+  <p>
+    Como a série Bootstrap 3 está em <strong>End-of-Life (EOL)</strong> e não recebe mais patches oficiais da equipe principal, a correção definitiva segue dois caminhos:
+  </p>
+  <ol>
+    <li><strong>Upgrade para Bootstrap 5.x (Recomendado):</strong> as versões atuais abandonaram o legado jQuery e a checagem vulnerável sobre <code>document.implementation</code>, adotando <code>DOMParser</code> e políticas modernas de sanitização.</li>
+    <li><strong>Patch de Suporte Estendido (ex.: HeroDevs NES <code>3.4.7</code>):</strong> para sistemas que não podem migrar imediatamente, o código do sanitizador é corrigido adotando postura <strong><em>Fail-Closed</em></strong> e validação estrita de tipo/API nativa:</li>
+  </ol>
+  <div class="code-block">
+    <div class="cl">// Princípio de correção segura (Fail-Closed + verificação de tipo / DOMParser)</div>
+    <div class="cl">function sanitizeHtmlSecure(unsafeHtml, whiteList, sanitizeFn) {</div>
+    <div class="cl">  if (!unsafeHtml || unsafeHtml.length === 0) return unsafeHtml</div>
+    <div class="cl">  if (sanitizeFn &amp;&amp; typeof sanitizeFn === 'function') return sanitizeFn(unsafeHtml)</div>
+    <div class="cl"> </div>
+    <div class="cl hl-add">  // Fail-closed: se o ambiente estiver clobbered ou sem parser nativo, retorna vazio</div>
+    <div class="cl hl-add">  if (typeof window.DOMParser !== 'function' &amp;&amp; !(document.implementation instanceof DOMImplementation)) {</div>
+    <div class="cl hl-add">    return ''</div>
+    <div class="cl hl-add">  }</div>
+    <div class="cl"> </div>
+    <div class="cl">  var doc = typeof window.DOMParser === 'function'</div>
+    <div class="cl">    ? new window.DOMParser().parseFromString(unsafeHtml, 'text/html')</div>
+    <div class="cl">    : document.implementation.createHTMLDocument('sanitization')</div>
+    <div class="cl">  // ... prossegue com a filtragem estrita por allowlist antes de retornar ...</div>
+    <div class="cl">}</div>
+  </div>
+
+  <h2>4. Síntese Comparativa e Lições Aprendidas</h2>
+  <p>
+    A análise conjunta de <code>CVE-2025-59304</code> e <code>CVE-2025-1647</code> demonstra que falhas graves frequentemente emergem na fronteira entre confiança implícita em entradas externas e tratamento inadequado de exceções ou casos de borda:
+  </p>
+  <ul>
+    <li><strong>Fronteira de entrada e nomes opacos:</strong> no backend, nomes de arquivo enviados pelo usuário nunca devem compor caminhos no sistema de arquivos (substituir por UUID + validação estrita).</li>
+    <li><strong>Comportamento <em>Fail-Closed</em> e limpeza determinística:</strong> tanto no sanitizador de frontend (nunca retornar HTML bruto quando a API falha) quanto no servidor (mover <code>unlink</code> para <code>finally</code>), caminhos de erro precisam falhar de forma segura.</li>
+    <li><strong>Gestão de ciclo de vida (EOL):</strong> dependências sem manutenção oficial mantêm dívida de segurança ativa e exigem plano de migração ou camadas compensatórias (CSP, WAF, suporte estendido).</li>
+  </ul>
+
+  <h2>5. Referências e Créditos</h2>
+  <ol>
+    <li><strong>CVE Program — CVE-2025-59304:</strong> https://www.cve.org/CVERecord?id=CVE-2025-59304</li>
+    <li><strong>NVD (NIST) — CVE-2025-59304:</strong> classificação <code>CWE-22</code> e score CVSS v3.1 <code>9.8</code>.</li>
+    <li><strong>DepthFirst Security:</strong> relato técnico <em>Anatomy of an Automated Patch Fixing a File Upload RCE (CVE-2025-59304)</em> e Pull Request <strong>PR #397</strong> (<code>Swetrix/swetrix-api</code>, commits <code>50b23bbdf</code>, <code>f2e89a862</code> e <code>7d8b972</code>).</li>
+    <li><strong>Repositório Oficial Swetrix API:</strong> https://github.com/Swetrix/swetrix-api</li>
+    <li><strong>CVE Program — CVE-2025-1647:</strong> https://www.cve.org/CVERecord?id=CVE-2025-1647</li>
+    <li><strong>HeroDevs Security Advisory — CVE-2025-1647:</strong> análise de <em>DOM Clobbering</em> em Bootstrap <code>3.4.1</code> e correção em <code>3.4.7</code> (descoberta por Johan Carlsson / <code>joaxcar</code>).</li>
+    <li><strong>Nota de Autoria Acadêmica:</strong> todas as análises e referências dão crédito explícito aos autores originais das descobertas e correções (<code>DepthFirst Security</code>, <code>Swetrix</code>, <code>Johan Carlsson</code> e <code>HeroDevs</code>).</li>
+  </ol>
+
+</body>
+</html>

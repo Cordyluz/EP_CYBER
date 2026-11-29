@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EP2 — CVE-2025-59304 (Swetrix API)</title>
+  <style>
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: #cbd5e1;
+    }
+
+    .slide {
+      width: 13.333in;
+      height: 7.49in;
+      background: #ffffff;
+      padding: 0.40in 0.54in 0.34in 0.54in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .slide:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    @media screen {
+      body {
+        padding: 24px 0;
+      }
+      .slide {
+        margin: 0 auto 24px auto;
+        border-radius: 8px;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+      }
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .slide {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .kicker {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #1d4ed8;
+    }
+
+    .speaker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .badge-rafael { border-color: #93c5fd; background: #eff6ff; color: #1e40af; }
+    .badge-bianca { border-color: #fda4af; background: #fff1f2; color: #9f1239; }
+    .badge-felipe { border-color: #5eead4; background: #f0fdfa; color: #115e59; }
+
+    h1 {
+      margin: 0 0 12px 0;
+      font-size: 40px;
+      line-height: 1.15;
+      color: #0f172a;
+    }
+
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 28px;
+      line-height: 1.2;
+      color: #0f172a;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 19px;
+      color: #0f172a;
+    }
+
+    p, li {
+      font-size: 18px;
+      line-height: 1.4;
+      color: #1e293b;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+    }
+
+    ul, ol {
+      margin: 6px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    code {
+      font-family: "Consolas", "Cascadia Code", "Courier New", monospace;
+      font-variant-ligatures: none;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .code-block {
+      font-family: "Consolas", "Cascadia Code", "Courier New", monospace;
+      font-variant-ligatures: none;
+      font-size: 13.5px;
+      line-height: 1.42;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 0;
+    }
+
+    .cl {
+      white-space: pre;
+      padding: 1px 6px;
+      border-radius: 4px;
+      min-height: 1.38em;
+    }
+
+    .hl-bad {
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 700;
+    }
+
+    .hl-add {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+    }
+
+    .hl-warn {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .content-top {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 15px 18px;
+    }
+
+    .card-blue { border-left: 6px solid #1d4ed8; }
+    .card-red { border-left: 6px solid #b91c1c; background: #fef2f2; border-color: #fecaca; }
+    .card-teal { border-left: 6px solid #0f766e; background: #f0fdfa; border-color: #99f6e4; }
+    .card-amber { border-left: 6px solid #b45309; background: #fffbeb; border-color: #fde68a; }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr 34px 1fr 34px 1fr;
+      align-items: stretch;
+      gap: 8px;
+      margin: 8px 0 16px 0;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+
+    .cover-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 32px 36px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .pill {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .fig-frame {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fig-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 4.55in;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .fig-caption {
+      font-size: 13px;
+      color: #475569;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1.5px solid #e2e8f0;
+      padding-top: 7px;
+      font-size: 13.5px;
+      color: #475569;
+      margin-top: 10px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1 -->
+  <section class="slide">
+    <div class="topbar">
+      <span class="kicker">IME-USP • MAC0696 / MAC6988 — Cibersegurança e Privacidade</span>
+      <span class="speaker-badge badge-rafael">Rafael Lombardi • 1 min</span>
+    </div>
+    <div class="content">
+      <div class="cover-box">
+        <div class="kicker" style="font-size: 16px; margin-bottom: 10px;">EP2 — Vulnerabilidades de Segurança (Apresentação Oral)</div>
+        <h1>CVE-2025-59304:<br />Path Traversal (CWE-22) no Swetrix Web Analytics API</h1>
+        <p style="font-size: 20px; margin: 12px 0 0 0; color: #334155;">
+          Análise de Causa Raiz (RCA), Escalada Conceitual, Workarounds e Validação do Patch Oficial <code>7d8b972</code>
+        </p>
+        <div class="meta-pills">
+          <div class="pill">Integrantes: Rafael Lombardi • Bianca Galvão • Felipe Cordeiro</div>
+          <div class="pill">Data: 02/12/2026</div>
+          <div class="pill">Tempo Alvo: 17–18 min (~6 min / integrante)</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Docentes: Prof. Fabio Kon, Prof. Alfredo Goldman e Lucas Asperti</span>
+      <span>Slide 1 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide">
+    <div class="topbar">
+      <span class="kicker">Bloco 1 • Contexto e Histórico</span>
+      <span class="speaker-badge badge-rafael">Rafael Lombardi • 1,5 min</span>
+    </div>
+    <div class="content-top">
+      <h2>O que é o Swetrix e o que é a CVE-2025-59304?</h2>
+      <div class="grid-2" style="margin-top: 10px;">
+        <div class="card card-blue">
+          <h3>Plataforma Alvo: Swetrix</h3>
+          <ul>
+            <li>Plataforma open-source de <strong>Web Analytics</strong> focada em privacidade (alternativa ao Google Analytics).</li>
+            <li>Backend desenvolvido em <strong>TypeScript / NestJS</strong> (repositório <code>Swetrix/swetrix-api</code>).</li>
+            <li>Módulo afetado: <strong>Marketplace de Extensões</strong> na edição <em>Cloud</em> (upload de imagens e scripts).</li>
+          </ul>
+        </div>
+        <div class="card card-red">
+          <h3>Resumo da Vulnerabilidade</h3>
+          <ul>
+            <li><strong>CVE:</strong> <code>CVE-2025-59304</code> • <strong>CWE:</strong> <code>CWE-22</code> (<em>Path Traversal</em>).</li>
+            <li><strong>Versões afetadas:</strong> até <code>3.1.1</code> (commit anterior: <code>50b23bbdf</code>).</li>
+            <li><strong>Severidade NVD:</strong> CVSS v3.1 <code>9.8</code> (Crítica) — escrita arbitrária de arquivos com potencial escalada para RCE.</li>
+            <li><strong>Créditos:</strong> descoberta e patch por <strong>DepthFirst Security</strong> (PR #397, merge <code>7d8b972</code> em 28/08/2025).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Tema Claro (Light Mode) para projeção • Atribuição explícita: DepthFirst Security &amp; Swetrix</span>
+      <span>Slide 2 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide">
+    <div class="topbar">
+      <span class="kicker">Bloco 1 • Arquitetura da Requisição</span>
+      <span class="speaker-badge badge-rafael">Rafael Lombardi • 1,5 min</span>
+    </div>
+    <div class="content-top">
+      <h2>Fluxo do Dado Controlado pelo Usuário até o Disco</h2>
+      <div class="flow-row">
+        <div class="card card-blue">
+          <h3>1. Controller HTTP</h3>
+          <p style="font-size: 16.5px; margin-bottom: 6px;"><code>extensions.controller.ts</code></p>
+          <ul style="font-size: 16.5px;">
+            <li><code>POST /extensions</code> (linhas 387–390)</li>
+            <li><code>PATCH /extensions/:extensionId</code> (linhas 410–413)</li>
+            <li><code>@FormDataRequest()</code> (<code>nestjs-form-data</code>) expõe <code>file.originalName</code>.</li>
+          </ul>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="card card-blue">
+          <h3>2. Camada de Serviço</h3>
+          <p style="font-size: 16.5px; margin-bottom: 6px;"><code>extensions.service.ts</code></p>
+          <ul style="font-size: 16.5px;">
+            <li>Campos <code>mainImage</code>, <code>additionalImages</code> e <code>extensionScript</code>.</li>
+            <li>Chama <code>this.cdnService.uploadFile(file)</code> nas linhas 189, 195, 202, 239, 276 e 280.</li>
+          </ul>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="card card-red">
+          <h3>3. Ponto da Falha</h3>
+          <p style="font-size: 16.5px; margin-bottom: 6px;"><code>cdn.service.ts</code></p>
+          <ul style="font-size: 16.5px;">
+            <li>Método <code>uploadFile(file)</code> (linhas 21–43).</li>
+            <li>Grava o buffer em disco antes de enviar ao CDN.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card card-amber">
+        <p style="margin: 0; font-size: 17.5px;">
+          <strong>Nuance de Autenticação:</strong> Embora a NVD liste <code>PR:N</code>, as rotas exigem <code>@Auth([UserType.CUSTOMER, UserType.ADMIN])</code> (linhas 388 e 411) — ainda assim, a barreira é baixa quando há autocadastro de contas <code>CUSTOMER</code>.
+        </p>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Fonte: Swetrix/swetrix-api (commit 50b23bbdf)</span>
+      <span>Slide 3 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide">
+    <div class="topbar">
+      <span class="kicker">Bloco 1 • Root Cause Analysis (RCA)</span>
+      <span class="speaker-badge badge-rafael">Rafael Lombardi • 2 min</span>
+    </div>
+    <div class="content-top">
+      <h2>Causa Raiz em <code>cdn.service.ts</code> (linhas 21–43, commit <code>50b23bbdf</code>)</h2>
+      <div style="display: grid; grid-template-columns: 1.38fr 0.85fr; gap: 18px; align-items: start;">
+        <div class="code-block" style="font-size: 13px; line-height: 1.36;">
+          <div class="cl">async uploadFile(file: any): Promise&lt;{ filename: string }&gt; {</div>
+          <div class="cl">  try {</div>
+          <div class="cl hl-bad">    const filePath = `${tmpdir()}/${file.originalName}`</div>
+          <div class="cl hl-bad">    await writeFile(filePath, file.buffer)</div>
+          <div class="cl"> </div>
+          <div class="cl">    const form = new FormData()</div>
+          <div class="cl">    form.append('token', this.configService.get('CDN_ACCESS_TOKEN'))</div>
+          <div class="cl">    form.append('file', createReadStream(filePath))</div>
+          <div class="cl">    const { data } = await this.httpService.axiosRef.post('file', form, {</div>
+          <div class="cl">      headers: { 'Content-Type': 'multipart/form-data' },</div>
+          <div class="cl">    })</div>
+          <div class="cl"> </div>
+          <div class="cl hl-warn">    await unlink(filePath)</div>
+          <div class="cl">    return data</div>
+          <div class="cl">  } catch (error) {</div>
+          <div class="cl">    console.error(error)</div>
+          <div class="cl">    throw new InternalServerErrorException('Failed to upload...')</div>
+          <div class="cl">  }</div>
+          <div class="cl">}</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="card card-red">
+            <h3>1. Concatenação Sem Sanitização</h3>
+            <p style="font-size: 17px; margin: 0;">
+              <code>file.originalName</code> vem direto do cabeçalho HTTP <code>Content-Disposition</code>. Não há remoção de separadores (<code>/</code>, <code>\</code>), bloqueio de <code>../</code> ou verificação de prefixo com <code>path.resolve()</code>.
+            </p>
+          </div>
+          <div class="card card-amber">
+            <h3>2. Ausência de Bloco <code>finally</code></h3>
+            <p style="font-size: 17px; margin: 0;">
+              <code>await unlink(filePath)</code> está dentro do <code>try</code>. Se o envio ao CDN falhar, a exceção desvia para o <code>catch</code> e o arquivo gravado permanece no disco.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Nota de API: nestjs-form-data usa <code>originalName</code> (N maiúsculo), diferente de <code>originalname</code> do Multer</span>
+      <span>Slide 4 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide">
+    <div class="topbar">
+      <span class="kicker">Bloco 2 • Dinâmica Conceitual de Impacto</span>
+      <span class="speaker-badge badge-bianca">Bianca Galvão • 2 min</span>
+    </div>
+    <div class="content-top">
+      <h2>Como o Path Traversal (CWE-22) Escala para RCE</h2>
+      <div class="grid-3" style="margin-top: 10px;">
+        <div class="card card-blue">
+          <h3>Passo 1: Escape de Diretório</h3>
+          <p style="font-size: 18px;">
+            Ao concatenar sequências de navegação de diretório após <code>tmpdir()</code>, o sistema operacional resolve o caminho final para fora da pasta temporária pretendida.
+          </p>
+        </div>
+        <div class="card card-amber">
+          <h3>Passo 2: Escrita Arbitrária</h3>
+          <p style="font-size: 18px;">
+            <code>writeFile(filePath, file.buffer)</code> grava o conteúdo enviado pelo cliente em qualquer caminho do sistema de arquivos onde o processo Node.js tenha permissão de escrita.
+          </p>
+        </div>
+        <div class="card card-red">
+          <h3>Passo 3: Execução Remota (RCE)</h3>
+          <p style="font-size: 18px;">
+            Caso o processo tenha escrita sobre scripts da aplicação, arquivos de inicialização ou módulos carregados pelo servidor, a sobrescrita pode executar código arbitrário.
+          </p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 16px;">
+        <p style="margin: 0; font-size: 18px;">
+          <strong>Condição de Risco:</strong> O impacto real depende das permissões do usuário do sistema operacional que executa o Node.js e da persistência do arquivo (agravada quando o upload ao CDN falha antes do <code>unlink</code>).
+        </p>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Análise estritamente conceitual — ambiente de demonstração isolado localmente</span>
+      <span>Slide 5 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide">
+    <div class="topbar">
+      <span class="kicker">Bloco 2 • Arquitetura da Verificação Local (PoC)</span>
+      <span class="speaker-badge badge-bianca">Bianca Galvão • 2 min</span>
+    </div>
+    <div class="content-top">
+      <h2>Estrutura do PoC do Trio (<code>poc/poc.ps1</code>) e Transparência do Lab</h2>
+      <div style="display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; align-items: start;">
+        <div class="fig-frame">
+          <img src="../figures/Captura%20de%20tela%202026-11-28%20233208.png" alt="Script local poc/poc.ps1 em tema claro" style="max-height: 4.65in;" />
+          <div class="fig-caption">Script completo <code>poc/poc.ps1</code> (abrir em 18pt no VS Code durante a fala)</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 11px;">
+          <div class="card card-blue" style="padding: 12px 15px;">
+            <h3 style="font-size: 17px; margin-bottom: 6px;">Fluxo em 4 Etapas</h3>
+            <ol style="font-size: 15.5px; line-height: 1.38; margin: 0; padding-left: 20px;">
+              <li><strong>Simular falha do CDN:</strong> aciona <code>/lab/cdn-fail</code> para impedir o <code>unlink()</code> do <code>try</code>.</li>
+              <li><strong>Alvo <code>:8080</code> (<code>50b23bbdf</code>):</strong> envia upload multipart e abre o resultado no navegador.</li>
+              <li><strong>Patch <code>:8081</code> (<code>7d8b972</code>):</strong> repete o mesmo envio para comparação direta.</li>
+              <li><strong>Inspecionar:</strong> checa <code>/app</code> vs <code>/tmp</code> via <code>docker exec</code> e reseta a flag.</li>
+            </ol>
+          </div>
+          <div class="card card-amber" style="padding: 12px 15px;">
+            <h3 style="font-size: 17px; margin-bottom: 5px;">Créditos e Transparência (<code>lab/server.ts</code>)</h3>
+            <p style="font-size: 15px; line-height: 1.36; margin: 0;">
+              PoC autoral do trio baseado na análise pública da <strong>DepthFirst Security</strong>. O harness usa o <code>CdnService</code> real dos commits e adiciona apenas <code>/lab/cdn-fail</code> e <code>express.static('/app')</code> para visualização didática.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Rubrica EP2: explicação clara do código do serviço + código/lógica do PoC = 3,0 pts</span>
+      <span>Slide 6 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide">
+    <div class="topbar">
+      <span class="kicker">Bloco 2 • Demonstração ao Vivo (Ambiente Vulnerável)</span>
+      <span class="speaker-badge badge-bianca">Bianca Galvão • 2 min</span>
+    </div>
+    <div class="content-top">
+      <h2>Demonstração Local Isolada — Porta <code>:8080</code> (<code>50b23bbdf</code>)</h2>
+      <div style="display: grid; grid-template-columns: 1.62fr 1fr; gap: 16px; align-items: start; margin-top: 4px;">
+        <div class="fig-frame">
+          <img src="../figures/Captura%20de%20tela%202026-11-28%20233957.png" alt="Execução local na porta 8080 e resultado no navegador" style="max-height: 4.55in;" />
+          <div class="fig-caption">Terminal (<code>/app/pwned.html</code> gravado fora de <code>/tmp</code>) + navegador em <code>:8080/pwned.html</code></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 11px;">
+          <div class="card card-blue" style="padding: 12px 15px;">
+            <h3 style="font-size: 17px; margin-bottom: 6px;">Roteiro ao Vivo</h3>
+            <ol style="font-size: 15.5px; line-height: 1.38; margin: 0; padding-left: 20px;">
+              <li><code>docker compose ps</code> + <code>/health</code> em <code>:8080</code> e <code>:8081</code>.</li>
+              <li>Mostrar abas lado a lado inicialmente em <code>404</code>.</li>
+              <li>Executar <code>poc.ps1</code> (opcional: captura <code>tcp.port == 8080 || 8081</code>).</li>
+              <li>Exibir o arquivo gravado fora de <code>/tmp</code> servido em <code>:8080</code>.</li>
+            </ol>
+          </div>
+          <div class="card card-amber" style="padding: 12px 15px;">
+            <h3 style="font-size: 17px; margin-bottom: 5px;">Ambiente &amp; Legibilidade</h3>
+            <p style="font-size: 15px; line-height: 1.36; margin: 0;">
+              <strong>100% offline</strong> (Wi-Fi desligado), tema claro (<em>Light Mode</em>), fonte &ge; 18pt, zoom 150% e vídeo local de backup pronto.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Container alvo: swetrix-vulnerable-50b23bbdf (localhost:8080)</span>
+      <span>Slide 7 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide">
+    <div class="topbar">
+      <span class="kicker">Bloco 3 • Mitigações Paliativas</span>
+      <span class="speaker-badge badge-felipe">Felipe Cordeiro • 2 min</span>
+    </div>
+    <div class="content-top">
+      <h2>Workarounds Antes da Aplicação do Patch Oficial</h2>
+      <div class="grid-2" style="margin-top: 8px; gap: 16px;">
+        <div class="card card-blue">
+          <h3>1. Regras de WAF / Proxy Reverso</h3>
+          <p style="font-size: 17.5px; margin: 0;">
+            Inspecionar o cabeçalho <code>Content-Disposition</code> nas rotas <code>/extensions</code>, bloqueando nomes com <code>..</code>, <code>/</code>, <code>\</code> ou equivalentes codificados (<code>%2e%2e</code>, <code>%2f</code>, <code>%5c</code>).
+          </p>
+        </div>
+        <div class="card card-teal">
+          <h3>2. Princípio do Menor Privilégio</h3>
+          <p style="font-size: 17.5px; margin: 0;">
+            Executar o processo Node.js com usuário dedicado não-root (<code>USER node</code>), removendo permissão de escrita sobre <code>/app</code>, <code>dist/</code> e <code>node_modules/</code>.
+          </p>
+        </div>
+        <div class="card card-amber">
+          <h3>3. Filesystem Read-Only</h3>
+          <p style="font-size: 17.5px; margin: 0;">
+            Montar a raiz do container com <code>read_only: true</code> e restringir escrita apenas a <code>/tmp</code> via <code>tmpfs</code> montado com <code>noexec,nosuid,nodev</code>.
+          </p>
+        </div>
+        <div class="card card-red">
+          <h3>4. Desativação Temporária</h3>
+          <p style="font-size: 17.5px; margin: 0;">
+            Bloquear temporariamente o endpoint de upload de extensões do Marketplace no gateway até a atualização para o commit corrigido.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Defesa em camadas reduz impacto mesmo enquanto o patch não é implantado</span>
+      <span>Slide 8 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide">
+    <div class="topbar">
+      <span class="kicker">Bloco 3 • Patch Oficial (PR #397)</span>
+      <span class="speaker-badge badge-felipe">Felipe Cordeiro • 2 min</span>
+    </div>
+    <div class="content-top">
+      <h2>Análise do Patch: Commits <code>f2e89a862</code> / <code>7d8b972</code></h2>
+      <div class="code-block" style="font-size: 13.5px; line-height: 1.38; margin-bottom: 14px;">
+        <div class="cl">--- a/backend/apps/cloud/src/marketplace/cdn/cdn.service.ts</div>
+        <div class="cl">+++ b/backend/apps/cloud/src/marketplace/cdn/cdn.service.ts</div>
+        <div class="cl hl-add">+import { extname } from 'path'</div>
+        <div class="cl hl-add">+import { v4 as uuidv4 } from 'uuid'</div>
+        <div class="cl">  async uploadFile(file: any): Promise&lt;{ filename: string }&gt; {</div>
+        <div class="cl">    try {</div>
+        <div class="cl hl-bad">-      const filePath = `${tmpdir()}/${file.originalName}`</div>
+        <div class="cl hl-add">+      // Generate a safe filename using UUID to prevent path traversal attacks</div>
+        <div class="cl hl-add">+      const fileExtension = extname(file.originalName || '')</div>
+        <div class="cl hl-add">+      const safeFilename = `${uuidv4()}${fileExtension}`</div>
+        <div class="cl hl-add">+      const filePath = `${tmpdir()}/${safeFilename}`</div>
+        <div class="cl">      await writeFile(filePath, file.buffer)</div>
+      </div>
+      <div class="grid-2">
+        <div class="card card-teal">
+          <h3>Por que Resolve a Causa Raiz</h3>
+          <p style="font-size: 17px; margin: 0;">
+            O nome enviado pelo usuário é descartado e substituído por <code>uuidv4()</code>. A função <code>path.extname()</code> extrai apenas a extensão final após o último separador, confinada a <code>tmpdir()</code>.
+          </p>
+        </div>
+        <div class="card card-amber">
+          <h3>Defesa em Profundidade Sugerida</h3>
+          <p style="font-size: 17px; margin: 0;">
+            Mover <code>await unlink(filePath)</code> para um bloco <code>finally</code> e usar <code>path.join()</code> + checagem de prefixo com <code>path.resolve()</code> para garantir limpeza e confinamento.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Crédito do Patch: DepthFirst Security (PR #397) • Merge: Andrii Romasiun</span>
+      <span>Slide 9 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide">
+    <div class="topbar">
+      <span class="kicker">Bloco 3 • Validação da Correção e Conclusão</span>
+      <span class="speaker-badge badge-felipe">Felipe Cordeiro • 2 min</span>
+    </div>
+    <div class="content-top">
+      <h2>Validação no Ambiente Corrigido (<code>:8081</code>) e Lições Aprendidas</h2>
+      <div style="display: grid; grid-template-columns: 1.62fr 1fr; gap: 16px; align-items: start; margin-top: 4px;">
+        <div class="fig-frame">
+          <img src="../figures/Captura%20de%20tela%202026-11-28%20234121.png" alt="Validação na porta 8081 com HTTP 404 e confinamento UUID em /tmp" style="max-height: 4.55in;" />
+          <div class="fig-caption">Terminal (<code>NOT FOUND -&gt; patch worked</code> + arquivo UUID em <code>/tmp</code>) e HTTP <code>404</code> em <code>:8081</code></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 11px;">
+          <div class="card card-teal" style="padding: 12px 15px;">
+            <h3 style="font-size: 17px; margin-bottom: 6px;">Validação Pós-Patch</h3>
+            <ul style="font-size: 15.5px; line-height: 1.38; margin: 0; padding-left: 18px;">
+              <li><code>:8080</code> serviu o HTML gravado fora de <code>/tmp</code>; <code>:8081</code> permaneceu em <code>404</code>.</li>
+              <li>Arquivo confinado em <code>/tmp/&lt;uuid&gt;.html</code> sem escape.</li>
+            </ul>
+          </div>
+          <div class="card card-blue" style="padding: 12px 15px;">
+            <h3 style="font-size: 17px; margin-bottom: 6px;">Síntese &amp; Q&amp;A</h3>
+            <ul style="font-size: 15px; line-height: 1.36; margin: 0; padding-left: 18px;">
+              <li><strong>Nunca</strong> concatenar nomes de upload em caminhos locais.</li>
+              <li><strong>Q&amp;A:</strong> <code>originalName</code>, <code>extname()</code>, <code>finally</code> e <code>@Auth</code> vs. CVSS <code>9.8</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Obrigado! • Entrega final (09/12): Relatório PDF (2 CVEs) + Slides no eDisciplinas</span>
+      <span>Slide 10 / 10</span>
+    </div>
+  </section>
+
+</body>
+</html>

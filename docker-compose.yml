@@ -1,0 +1,26 @@
+services:
+  swetrix-vulnerable:
+    build:
+      context: .
+      dockerfile: lab/Dockerfile
+      args:
+        CDN_SERVICE_PATH: swetrix-vulnerable/backend/apps/cloud/src/marketplace/cdn/cdn.service.ts
+    container_name: swetrix-vulnerable-50b23bbdf
+    environment:
+      - PORT=8080
+      - LAB_VERSION=vulnerable-50b23bbdf
+    ports:
+      - "8080:8080"
+
+  swetrix-patched:
+    build:
+      context: .
+      dockerfile: lab/Dockerfile
+      args:
+        CDN_SERVICE_PATH: swetrix-patched/backend/apps/cloud/src/marketplace/cdn/cdn.service.ts
+    container_name: swetrix-patched-7d8b972
+    environment:
+      - PORT=8081
+      - LAB_VERSION=patched-7d8b972
+    ports:
+      - "8081:8081"

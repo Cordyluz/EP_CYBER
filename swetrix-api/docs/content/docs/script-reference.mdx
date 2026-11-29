@@ -1,0 +1,606 @@
+---
+title: Tracking script reference
+slug: /swetrix-js-reference
+icon: FileCode
+description: "Configure the Swetrix JavaScript tracker to record pageviews, custom events, user properties, and errors on your website."
+---
+
+The Swetrix.js is a highly customisable tracking script. The following is a reference of all the available functions and options it provides.
+
+## init()
+
+This function is used to initialise the analytics.
+Basically you're letting the script know which project do you want to use it with, as well as specifying your custom parameters if needed.
+
+It takes two arguments:
+
+1. `projectID` - the ID of the project you want to use it with.
+2. `options` - an object with custom options.
+
+Here's an example of how to use this function with all the available options:
+
+```javascript
+swetrix.init("YOUR_PROJECT_ID", {
+  devMode: false,
+  disabled: false,
+  respectDNT: false,
+  apiURL: "https://api.swetrix.com/log",
+  profileId: "user-123",
+  preloadSessionReplay: true,
+  events: { outboundLinks: true },
+});
+```
+
+| Name                 | Description                                                                                                                                                                                                                                                                                                          | Default value                   |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| devMode              | When set to `true`, localhost events will be sent to server.                                                                                                                                                                                                                                                         | `false`                         |
+| disabled             | When set to true, the tracking library won't send any data to server.<br />Useful for development purposes when this value is set based on '.env' var.                                                                                                                                                               | `false`                         |
+| respectDNT           | By setting this flag to true, we will not collect ANY kind of data about the user with the DNT setting. <br />This setting is not true by default because our service anonymises all incoming data and does not pass it on to any third parties under any circumstances.                                             | `false`                         |
+| apiURL               | If you use Swetrix Cloud, you don't need to change this parameter. If you're self-hosting Swetrix CE, you should put the URL of your API instance here, like `[BASE_URL]/backend/v1/log`.                                                                                                                            | `'https://api.swetrix.com/log'` |
+| profileId            | Optional profile ID for long-term user tracking (MAU/DAU). If set, it will be used for all pageviews and events unless overridden per-call. This allows you to track users across sessions and devices. To also link the visitor's previous anonymous activity to this profile, use [identify()](#identify) instead. | `undefined`                     |
+| preloadSessionReplay | Set to `true` to preload the session replay recorder after `init()`, or pass `{ rrwebUrl: "https://example.com/rrweb.min.js" }` to load it from a custom URL. Recording only starts after you call `startSessionReplay()`.                                                                                           | `undefined`                     |
+
+To disable tracking only for your own browser, see [Exclude your own visits](/exclude-own-visits#exclude-only-your-browser-with-a-cookie) for a cookie-based example using `disabled`.
+
+## Automatic outbound link tracking
+
+Outbound link tracking is **disabled by default**. Enable it in `init()`:
+
+```javascript
+swetrix.init("YOUR_PROJECT_ID", {
+  events: { outboundLinks: true },
+});
+swetrix.trackViews();
+```
+
+Clicks on external HTTP(S) links appear under **Traffic → Pages → Outbound links**. The report shows click counts; its expanded view also shows visitors and supports search. Date, source-page, and traffic filters apply. Outbound clicks are stored separately from pageviews and custom events. On Swetrix Cloud, each native click counts as one event towards your plan; imported clicks do not count towards usage.
+
+The tracker handles nested elements, links added after initialization, keyboard activation, modified clicks, and middle-clicks without delaying navigation. Links on the current hostname (including its `www` equivalent) are ignored. Other subdomains are external unless you exclude them. Non-web links such as `mailto:`, `tel:`, and `javascript:` are ignored.
+
+Destination query strings and fragments are excluded by default. URL credentials are always removed. You can customize capture:
+
+```javascript
+swetrix.init("YOUR_PROJECT_ID", {
+  events: {
+    outboundLinks: {
+      search: true,
+      hash: false,
+      ignoreDomains: ["app.example.com", "checkout.example.com"],
+    },
+  },
+});
+```
+
+`ignoreDomains` matches exact hostnames, case-insensitively, treating `www` as equivalent. Only enable `search` or `hash` when those parts of your destination URLs are appropriate to collect. Destination URLs longer than 2,048 characters after normalization are skipped.
+
+To exclude a link or a container of links, add `data-swetrix-ignore`:
+
+```html
+<a href="https://example.org/private" data-swetrix-ignore>Open link</a>
+```
+
+Set `events.outboundLinks` to `false` or omit it to disable capture on the next page load. Call `swetrix.stopAutoCapture()` to remove the automatic capture listeners immediately. The existing `disabled`, `devMode`, and `respectDNT` options also apply. Set the options on your first `init()` call; subsequent calls reuse the same tracker instance.
+
+## track()
+
+<Callout type="warn">
+It is important to ensure that no [Personal Data](https://en.wikipedia.org/wiki/Personal_data) that could identify a specific individual is transmitted in a metadata or custom event name field. Personally identifiable information (PII) is any information that can uniquely identify an individual, including full name, email address, phone number, credit card number, etc.
+All other information is anonymised.
+
+</Callout>
+
+With this function you can track any custom events you want.
+You should never send any identifiable data (like User ID, email, session cookie, etc.) as an event name.
+The total number of track calls and their conversion rate will be saved.
+
+Here's an example of how to use this function with all the available options:
+
+```javascript
+swetrix.track({
+  ev: "YOUR_EVENT_NAME",
+  unique: false,
+  profileId: "user-123",
+});
+```
+
+| Name      | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Default value      |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| ev        | The event identifier you want to track. Can contain any characters (including spaces, unicode, etc.) with a maximum length of 256 characters.                                                                                                                                                                                                                                                                                                                                                                       | REQUIRED PARAMETER |
+| unique    | If true, only 1 event with the same ID will be saved per user session.<br />The principle of this parameter is similar to page views and unique views.                                                                                                                                                                                                                                                                                                                                                              | `false`            |
+| meta      | An object that contains event-related metadata. The values of the object must be a primitive type (string, number, boolean, null) which will be converted to a string, the maximum number of keys allowed is `20` and the total length of the values combined must be less than `1000` characters.<br /> This feature is useful if you want to track additional data about your custom events, for example the custom event name might be `Sign up` and the metadata might be `{ affiliate: 'Yes', footer: 'No' }`. | `{}`               |
+| profileId | Optional profile ID for long-term user tracking. Overrides the global profileId if set.                                                                                                                                                                                                                                                                                                                                                                                                                             | `undefined`        |
+
+## trackViews()
+
+Calling trackViews will result in sending the data about the user to our servers.
+Such data will include the following params if available:
+
+1. `pid` - the unique Project ID request is related to.
+2. `lc` - users locale (e.g. en_US or uk_UA).
+3. `tz` - users timezone (e.g. Europe/Helsinki).
+4. `ref` - the URL of the previous webpage from which a page was opened.
+5. `so` - the page source ('ref' | 'source' | 'utm_source' GET param).
+6. `me` - UTM medium ('utm_medium' GET param).
+7. `ca` - UTM campaign ('utm_campaign' GET param).
+8. `te` - UTM term ('utm_term' GET param).
+9. `co` - UTM content ('utm_content' GET param).
+10. `pg` - the page user currently views (e.g. /hello).
+11. `qs` - the raw URL query string of the current page (without the leading `?`). Used server-side to recover the traffic source from ad/social click IDs (`gclid`, `fbclid`, `msclkid`, `ttclid`, etc.) when the browser stripped the referrer. The raw query string is **not stored** — it's parsed for known click IDs and discarded. UTM parameters always take precedence. See [Traffic sources](/traffic-sources) for the full list of supported click IDs.
+12. `perf` - an object which contains performance metrics related to the page load.
+13. `profileId` - the profile ID if set.
+
+On the server side we also gather users IP Address and User Agent. This data is used to detect whether the page view is unique or not.
+
+**We DO NOT store neither IP Address nor User Agent as a raw strings**, such data is stored as a salted hash for no longer than 30 minutes or 12:00 AM UTC, whatever happens first.
+
+After this timeframe the identifiable data is forever deleted from our servers.
+
+Here's an example of how to use this function with all the available options:
+
+```javascript
+swetrix.trackViews({
+  unique: false,
+  heartbeatOnBackground: false,
+  hash: ["pricing", "features"],
+  search: ["query", "page"],
+  callback: undefined,
+});
+```
+
+| Name                  | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Default value |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| unique                | If true, only unique events will be saved. This param is useful when tracking single-page landing websites.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | `false`       |
+| callback              | A callback used to edit / prevent sending pageviews.<br />It accepts an object with pageview event data as a parameter which has the following structure: <br />lc: string \| undefined<br />tz: string \| undefined<br />ref: string \| undefined<br />so: string \| undefined<br />me: string \| undefined<br />ca: string \| undefined<br />te: string \| undefined<br />co: string \| undefined<br />qs: string \| undefined<br />meta: object \| undefined ("object" values must be string, number, boolean, null, or undefined)<br />pg: string \| null \| undefined<br />title: string \| null \| undefined<br />profileId: string \| undefined<br /><br />The callback is supposed to return the edited payload or `false` to prevent sending the pageview. If `true` is returned, the payload will be sent as-is. | `undefined`   |
+| heartbeatOnBackground | Send Heartbeat requests when the website tab is not active in the browser.<br />Setting this to `true` means users who keep your website open in an inactive browser tab or window can still be counted in realtime statistics.<br />Setting this to true is usually useful for services like Spotify or Youtube.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | `false`       |
+| hash                  | Set to `true` to enable hash-based routing for every hash, or provide an array of exact hash values to include. For example, `['pricing', 'features']` includes `/path#pricing` and `/path#features` while ignoring other hashes. A leading `#` is optional in array values.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | `false`       |
+| search                | Set to `true` to enable search-based routing for every query parameter, or provide an array of parameter names to include. For example, `['search', 'page']` includes those parameters while ignoring unrelated ones. You can enable both `hash` and `search`; a pageview is fired only when an included part of the URL changes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | `false`       |
+
+The `trackViews` function returns a `Promise` with an object with some methods allowing you to alter the behaviour of page tracking:
+
+```javascript
+{
+  // This function stops the tracking of pages.
+  stop() {},
+}
+```
+
+### Page titles
+
+The tracker reads `document.title` for each pageview, including automatic SPA navigation and manual `pageview()` calls. Titles are captured when the pageview is sent; changing only the title does not send another pageview. For routers that update the title asynchronously, send a manual pageview after the title is ready instead of enabling automatic tracking.
+
+The `trackViews` callback receives the title as `payload.title`. Return a replacement to override it, or `null` to skip title collection:
+
+```typescript
+swetrix.trackViews({
+  callback: (payload) => ({ ...payload, title: "Product documentation" }),
+});
+```
+
+For manual tracking, pass `title` alongside `pg`:
+
+```typescript
+swetrix.pageview({
+  payload: { pg: "/pricing", title: "Pricing" },
+});
+```
+
+The exported `IPageViewPayload` type includes `title?: string | null`. Omit it to use `document.title`; use `null` or an empty string to leave the title unset. The browser tracker limits titles to 2,048 characters. Choose a generic title or disable title collection on pages with personal information in their titles.
+
+Titles are available in **Traffic → Pages → Titles** in both Cloud and Community editions. Older pageviews, noscript visits, and requests without a title remain untitled.
+
+## Noscript fallback
+
+The `/log/noscript` image pixel records pageviews for visitors with JavaScript disabled.
+It accepts the required `pid` query parameter and an optional `pg` page path, for example `/` or `/login`.
+If `pg` is not provided, the API tries to recover it from the `Referer` header and stores only the URL pathname.
+If neither value is available, `pg` is stored as `null` and will be displayed in dashboard as `Not set`.
+
+## pageview()
+
+This function is used to manually track a page view event.
+It's useful if your application uses esoteric routing which is not supported by Swetrix by default.
+
+This function accepts an object argument, that contains the following properties:
+
+1. `payload` - an object that contains pageview payload. Accepts same values as the `trackViews` function `callback` property.
+2. (optional) `unique` - if set to `true`, only 1 event with the same ID will be saved per user session.
+
+Here are some examples of how to use this function:
+
+```javascript
+// Track a page view with a path '/hello'.
+swetrix.pageview({
+  payload: {
+    pg: "/hello",
+  },
+});
+
+// Track a page view with a path '/hello' and some metadata.
+swetrix.pageview({
+  payload: {
+    pg: "/hello",
+    lc: "de-DE",
+    meta: {
+      author: "Andrii",
+      type: "story",
+    },
+    profileId: "user-123",
+  },
+});
+```
+
+## identify()
+
+Identify the current visitor with your own user ID (e.g. after they log in).
+
+Calling this function does two things:
+
+1. **Links the anonymous history** — the visitor's current anonymous profile is linked to the identified profile server-side, so the activity they had before logging in (recent sessions, pageviews, events) is attributed to the identified profile in the dashboard.
+2. **Stamps all future events** — every pageview, custom event, error, feature flag and experiment call sent after `identify()` is associated with the identified profile, exactly as if you had passed `profileId` to `init()`.
+
+```javascript
+swetrix.init("YOUR_PROJECT_ID");
+swetrix.trackViews();
+
+// After the user logs in (or on page load if they're already logged in)
+swetrix.identify("user-12345");
+```
+
+Swetrix stores nothing in the browser (no cookies, no `localStorage`), so the identification only lasts for the current page life. Call `identify()` on every page load while the user is logged in — repeated calls with the same ID are deduplicated and cost you nothing extra.
+
+You can also pass **traits** — arbitrary key / value metadata shown in the "User traits" section of the user's profile:
+
+```javascript
+swetrix.identify("user-12345", {
+  email: "john@example.com",
+  name: "John Doe",
+  plan: "premium",
+});
+```
+
+Traits are merged per key, so a later call only overwrites the keys it carries and `null` removes a trait. Per call you can send up to 50 keys, keys of up to 128 characters, and 2000 characters for all keys and values combined; values must be strings, numbers, booleans or `null` and are stored as strings.
+
+<Callout type="warn">
+  Use a unique, **stable** identifier — your application's internal user ID is the best choice.
+  Don't use values like `null`, `undefined` or `"guest"`: the API rejects those, as they would fuse
+  unrelated visitors into a single profile. Surrounding whitespace is trimmed; otherwise the ID you
+  pass is stored as provided (behind a `usr_` prefix) and shown in your dashboard, so if you want a
+  user's email on their profile, send it as a trait rather than using it as the ID.
+</Callout>
+
+A few things to know about how linking works:
+
+- An anonymous profile is linked to the **first** identified profile that claims it. If a second person logs in with a different account on the same device and network, their identity is stamped on their own events going forward, but the shared anonymous history stays with the first account.
+- Anonymous profiles rotate monthly (see [visitor identification](/visitor-identification)), so `identify()` links the visitor's recent anonymous activity — up to about a month back on that device and network.
+- Identification works across devices: call `identify()` with the same ID on any device and all of that activity is unified under one profile.
+
+## setTraits()
+
+Updates the traits of an already identified visitor without repeating their user ID. Only the keys you pass are touched; pass `null` to remove a trait.
+
+```javascript
+swetrix.setTraits({ plan: "enterprise", trialEndsAt: null });
+```
+
+Requires [`identify()`](#identify) (or a `profileId` on `init()`) to have been called first — otherwise there's no profile to attach the traits to and the call is a no-op. The same per-call limits as `identify()` apply.
+
+## reset()
+
+Resets the visitor's identity set via `identify()` (e.g. after they log out), so subsequent events are tracked anonymously again.
+
+```javascript
+swetrix.reset();
+```
+
+Always call this on logout if your users may share devices — otherwise the next visitor's events would be tracked under the previous user's identity.
+
+## trackErrors()
+
+This function is used to enable automatic client-side error monitoring. It adds an `error` event listener on your site and when an error happens - send it to our APIs.
+
+The data we collect includes the following params if available:
+
+1. `pid` - the unique Project ID request is related to.
+2. `lc` - users locale (e.g. en_US or uk_UA).
+3. `tz` - users timezone (e.g. Europe/Helsinki).
+4. `pg` - the page user currently views (e.g. /hello).
+5. `name` - error name (e.g. ParseError)
+6. `message` - error message (e.g. Malformed input)
+7. `lineno` / `colno` - on what line and column in your code did the error occur
+8. `filename` - in what file did the error occur
+9. `stackTrace` - the stack trace of the error, up to 64,000 characters (e.g. `Uncaught Error\n    at query (:10:11)\n    at database (:6:5)`)
+10. `meta` - an object that contains event-related metadata. You can set it via a `callback` function.
+
+Here's an example of how to use this function with all the available options:
+
+```javascript
+swetrix.trackErrors({
+  sampleRate: 1,
+  callback: undefined,
+});
+```
+
+| Name       | Description                                                                                                                                                                                                                                                                                                                                                                                                                  | Default value |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| sampleRate | A number that indicates how many errors should be sent to the server. Accepts values between 0 and 1. For example, if set to 0.5 - only ~50% of errors will be sent to Swetrix. For testing, we recommend setting this value to 1. For production, you should configure it depending on your needs as each error event counts towards your plan.                                                                             | `1`           |
+| callback   | A callback used to edit / prevent sending errors. It accepts an object which contains some information about the error (`name`, `message`, `lineno`, `colno`, `filename`, `stackTrace`), as well as some regular analytics info (`lc`, `tz`, `pg`, `meta`).<br />The callback is supposed to return the edited payload or `false` to prevent sending the error event. If `true` is returned, the payload will be sent as-is. | `undefined`   |
+
+The `trackErrors` function returns an object with some methods allowing you to alter the behaviour of error tracking:
+
+```javascript
+{
+  // This function stops the tracking of errors.
+  stop() {},
+}
+```
+
+## trackError()
+
+This function is used to manually track an error event.
+
+This function takes a payload object with the following fields:
+
+1. `name` - the error name (e.g. ParseError)
+2. (optional) `message` - error message (e.g. Malformed input)
+3. (optional) `lineno` - on what line in your code did the error occur (e.g. 1520)
+4. (optional) `colno` - on what column in your code did the error occur (e.g. 26)
+5. (optional) `filename` - in what file did the error occur (e.g. `https://example.com/broken.js`)
+6. (optional) `stackTrace` - the stack trace of the error, up to 64,000 characters (e.g. `Uncaught Error\n    at query (:10:11)\n    at database (:6:5)`)
+7. (optional) `meta` - an object that contains event-related metadata. The values of the object must be a primitive type (string, number, boolean, null) which will be converted to a string, the maximum number of keys allowed is `100` and the total length of the values combined must be less than `2000` characters.
+
+Here is an example of how to use this function:
+
+```javascript
+swetrix.trackError({
+  name: "ParseError",
+  message: "Malformed input",
+  lineno: 1520,
+  colno: 26,
+  filename: "https://example.com/broken.js",
+  stackTrace: `Uncaught Error: Malformed input
+    at query (:10:11)
+    at database (:6:5)
+    at controller (:2:5)`,
+  meta: {
+    level: "Critical",
+  },
+});
+```
+
+## startSessionReplay()
+
+This function starts recording the current browser session so you can watch it later in the [Session Replays](/analytics-dashboard/session-replays) tab.
+
+<Callout type="warn">
+  Session replays may capture page content, user interactions, and non-password input values
+  depending on the privacy mode you choose. We recommend gating `startSessionReplay()` behind your
+  consent flow where applicable, and not recording sensitive pages unless you have reviewed your
+  masking settings, consent requirements, and legal basis for collecting this data.
+</Callout>
+
+Call `startSessionReplay()` after `init()`. If you set `preloadSessionReplay: true` in `init()`, Swetrix preloads the recorder first so starting a replay is faster. If you do not preload it, `startSessionReplay()` loads the recorder when it is called.
+
+```javascript
+swetrix.init("YOUR_PROJECT_ID", {
+  preloadSessionReplay: true,
+  events: { outboundLinks: true },
+});
+
+const replay = await swetrix.startSessionReplay({
+  privacy: "total",
+  maskAllText: true,
+  maxBytesPerChunk: 512 * 1024,
+});
+
+await replay.stop();
+```
+
+When using the npm package:
+
+```javascript
+import { init, startSessionReplay } from "swetrix";
+
+init("YOUR_PROJECT_ID", {
+  preloadSessionReplay: true,
+  events: { outboundLinks: true },
+});
+
+const replay = await startSessionReplay({
+  privacy: "total",
+  maskAllText: true,
+  maxBytesPerChunk: 512 * 1024,
+});
+```
+
+For npm installs, Swetrix dynamically imports the installed `@rrweb/record` package only when the recorder is preloaded or started, so it can be split into an async chunk by your bundler. For script-tag installs, Swetrix loads the standalone replay recorder with an async script tag.
+
+| Name              | Description                                                                                                                                                                                                                                            | Default value |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
+| privacy           | Controls how much page content is masked. Use `total` to mask all text and inputs and block media/canvas content, `normal` to mask all inputs, or `none` to only force password inputs to stay masked unless you add your own `rrweb` masking options. | `total`       |
+| maskAllText       | Masks all non-input text with asterisks. Defaults to `true` when `privacy` is `total`, and `false` for `normal` or `none`.                                                                                                                             | privacy-based |
+| rrweb             | Advanced recorder options passed to `rrweb.record()`. If you provide an `emit` callback, Swetrix will call it and still upload replay events.                                                                                                          | `undefined`   |
+| flushIntervalMs   | How often replay events are uploaded while recording.                                                                                                                                                                                                  | `5000`        |
+| maxEventsPerChunk | The maximum number of replay events to batch before Swetrix uploads a chunk immediately.                                                                                                                                                               | `100`         |
+| maxBytesPerChunk  | The approximate maximum byte size to buffer before Swetrix uploads a chunk immediately.                                                                                                                                                                | `524288`      |
+| maxBytesPerEvent  | Drops a single replay event if it is larger than this many bytes. This protects the visitor's browser and your replay storage from unusually large snapshots.                                                                                          | `5242880`     |
+| recordIframes     | Allows iframe elements to be captured. Iframes are blocked by default to reduce replay size and avoid recording embedded third-party content.                                                                                                          | `false`       |
+
+To mask text while keeping media less restricted than `total` privacy, combine `normal` privacy with `maskAllText`:
+
+```javascript
+await swetrix.startSessionReplay({
+  privacy: "normal",
+  maskAllText: true,
+});
+```
+
+By default, iframe elements are blocked from replay snapshots. If you own the iframe content and need it in the replay, opt in explicitly:
+
+```javascript
+await swetrix.startSessionReplay({
+  privacy: "normal",
+  recordIframes: true,
+});
+```
+
+Cross-origin iframe recording also requires rrweb's cross-origin iframe support and should only be enabled for domains you control:
+
+```javascript
+await swetrix.startSessionReplay({
+  recordIframes: true,
+  rrweb: {
+    recordCrossOriginIframes: true,
+  },
+});
+```
+
+The function returns a `Promise` with controls for the active replay:
+
+```javascript
+{
+  flush() {},
+  stop() {},
+}
+```
+
+`flush()` uploads any queued replay events immediately. `stop()` stops recording, flushes pending events, and ends the local recorder for this page.
+
+<Callout type="info">
+  Session replay tracking follows the same `disabled`, `respectDNT`, localhost, and
+  automated-browser checks as regular analytics. On Swetrix Cloud, the project must also have
+  session replays available on its plan and quota.
+</Callout>
+
+## getFeatureFlags()
+
+Fetches all feature flags for the project. Results are cached for 5 minutes by default. This cache is shared with experiment assignments.
+
+<Callout type="info">
+  On Swetrix Cloud, the project owner must be on Plus or Enterprise for feature flag evaluation. If
+  the project is on a plan without Feature Flags, evaluation returns an empty result.
+</Callout>
+
+```javascript
+const flags = await swetrix.getFeatureFlags({
+  profileId: "user-123",
+});
+// Returns: { 'flag-1': true, 'flag-2': false }
+```
+
+Arguments:
+
+1. `options` (optional): `{ profileId?: string }`
+2. `forceRefresh` (optional): `boolean` - If true, bypasses the cache.
+
+## getFeatureFlag()
+
+Gets the value of a single feature flag.
+
+```javascript
+const isEnabled = await swetrix.getFeatureFlag("new-feature", {
+  profileId: "user-123",
+});
+```
+
+Arguments:
+
+1. `key`: `string` - The feature flag key.
+2. `options` (optional): `{ profileId?: string }`
+3. `defaultValue` (optional): `boolean` - Default value if flag not found (default: `false`).
+
+## clearFeatureFlagsCache()
+
+Clears the cached feature flags and experiments, forcing a fresh fetch on the next call.
+
+```javascript
+swetrix.clearFeatureFlagsCache();
+```
+
+## getExperiments()
+
+Fetches variant assignments for running A/B test experiments that use default feature-flag exposure. Results are cached for 5 minutes by default and share the cache with feature flags.
+
+<Callout type="info">
+  On Swetrix Cloud, the project owner must be on Plus or Enterprise for experiment evaluation.
+  Experiment assignments and feature flags are evaluated by the same request, so they share the same
+  5-minute cache. If the project is on a plan without Experiments, evaluation returns an empty
+  result.
+</Callout>
+
+```javascript
+const experiments = await swetrix.getExperiments({
+  profileId: "user-123",
+});
+// Returns: { 'experiment-1': 'variant-a', 'experiment-2': 'control' }
+```
+
+Arguments:
+
+1. `options` (optional): `{ profileId?: string }`
+2. `forceRefresh` (optional): `boolean` - If true, bypasses the cache.
+
+<Callout type="warn">
+  Calling this function records exposure for returned feature-flag-based experiments. If an
+  experiment uses custom event exposure, send the configured custom event with [`track()`](#track)
+  when the visitor actually sees the experimental surface.
+</Callout>
+
+## getExperiment()
+
+Gets the variant key for a specific running A/B test experiment that uses default feature-flag exposure.
+
+```javascript
+const variant = await swetrix.getExperiment("checkout-redesign-experiment-id", {
+  profileId: "user-123",
+});
+```
+
+Arguments:
+
+1. `experimentId`: `string` - The experiment ID.
+2. `options` (optional): `{ profileId?: string }`
+3. `defaultVariant` (optional): `string | null` - Default variant if not found (default: `null`).
+
+Like `getExperiments()`, this records exposure when a feature-flag-based assignment is returned.
+
+Pass the optional third argument only when you want a fallback variant:
+
+```javascript
+const variant = await swetrix.getExperiment(
+  "checkout-redesign-experiment-id",
+  { profileId: "user-123" },
+  "control",
+);
+```
+
+## clearExperimentsCache()
+
+Clears the cached experiment assignments. This is an alias for `clearFeatureFlagsCache()` because feature flags and experiments share the same evaluation cache.
+
+```javascript
+swetrix.clearExperimentsCache();
+```
+
+## getProfileId()
+
+Gets the profile ID the current visitor's events are stored under. If the visitor was identified via [identify()](#identify), or a `profileId` was set via `init`, returns the identified (`usr_`-prefixed) profile ID. Otherwise, requests server to generate an anonymous (`anon_`-prefixed) one from IP/UA hash.
+
+<Callout type="info">
+  The prefix matters: your own user ID is stored behind `usr_`, so a raw `user-12345` won't match
+  anything in the dashboard. Always attribute revenue with the value `getProfileId()` returns rather
+  than the ID you passed to `init()` / `identify()`.
+</Callout>
+
+This ID is commonly used for [revenue attribution](/analytics-dashboard/revenue-tracking#user-attribution) — pass it to your payment provider (`swetrix_profile_id` in Stripe metadata or Paddle `customData`) or include it in the request body when posting to [`/log/revenue`](/events-api#post-logrevenue) to link transactions to specific visitors.
+
+```javascript
+const profileId = await swetrix.getProfileId();
+```
+
+## getSessionId()
+
+Gets the current session ID for the visitor. Session IDs are generated server-side based on IP and user agent.
+
+```javascript
+const sessionId = await swetrix.getSessionId();
+```
