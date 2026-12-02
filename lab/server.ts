@@ -1,15 +1,34 @@
 import 'reflect-metadata'
+import { readFileSync } from 'fs'
 import express from 'express'
 import multer from 'multer'
 import axios from 'axios'
 import { CdnService } from './cdn.service'
 
 const app = express()
-// Lab-only: serve /app so files written outside /tmp become web-accessible.
-// Demonstrates real-world impact of arbitrary write in the Swetrix API.
-// Not part of production Swetrix — see report/slides for transparency note.
-app.use(express.static('/app'))
-const upload = multer({ storage: multer.memoryStorage() })
+const demoPayload = readFileSync('/app/expected-pwnd.js')
+
+app.get('/', (_req, res, next) => {
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'",
+  )
+  res.sendFile('/app/index.html', (error) => {
+    if (error) next(error)
+  })
+})
+app.get('/pwnd.js', (_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff')
+  res.type('application/javascript')
+  res.sendFile('/app/pwnd.js', (error) => {
+    if (error) next(error)
+  })
+})
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 1024 * 1024 },
+  preservePath: true,
+})
 
 const PORT = Number(process.env.PORT || 8080)
 const LAB_VERSION = process.env.LAB_VERSION || 'unknown'
@@ -55,10 +74,13 @@ app.post('/extensions', upload.single('file'), async (req, res) => {
     return res.status(400).json({ error: 'Missing multipart field "file".' })
   }
 
-  // Body field `filename` overrides originalname (bypasses multer normalization
-  // of directory separators, which mirrors how nestjs-form-data exposes it in
-  // the real Swetrix controller).
-  const rawName = (req.body?.filename as string) || req.file.originalname
+  const rawName = req.file.originalname
+  if (rawName !== '../app/pwnd.js') {
+    return res.status(400).json({ error: 'This lab only accepts its fixed demo target.' })
+  }
+  if (!req.file.buffer.equals(demoPayload)) {
+    return res.status(400).json({ error: 'Select the bundled safe demonstration script.' })
+  }
   const fileObj = { originalName: rawName, buffer: req.file.buffer }
 
   try {

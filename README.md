@@ -44,11 +44,12 @@ EP_CYBER/
 ├── lab/                            # Harness local (Express + CdnService autêntico dos commits)
 │   ├── Dockerfile
 │   ├── server.ts
+│   ├── index.html                 # Interface local para upload e comparação
 │   ├── package.json
 │   └── tsconfig.json
-├── poc/                            # Script de PoC do trio (PowerShell) e payload HTML
+├── poc/                            # PoC PowerShell e script visual seguro
 │   ├── poc.ps1
-│   └── pwned.html
+│   └── pwnd.js
 ├── docs/                           # Slides da apresentação, roteiro, RCA e relatório EP2
 │   ├── EP2_CVE-2025-59304_Slides.pptx
 │   ├── Apresentacao_02_12.md
@@ -72,25 +73,25 @@ EP_CYBER/
 docker compose up -d --build
 ```
 
-Verifique se ambos estão saudáveis:
+Verifique se ambos estão saudáveis e abra as páginas no navegador:
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8080/health   # vulnerable-50b23bbdf
 Invoke-RestMethod http://127.0.0.1:8081/health   # patched-7d8b972
+Start-Process http://127.0.0.1:8080/
+Start-Process http://127.0.0.1:8081/
 ```
 
-### 2. Executar o PoC
+Em cada página, selecione `poc/pwnd.js` e clique em **Enviar e verificar**.
+Esse script demonstrativo apenas altera um aviso visual nesta página. A versão
+vulnerável grava e carrega o script; a corrigida o mantém no diretório
+temporário. O harness aceita apenas esse arquivo e destino fixos, e limita os
+uploads a 1 MiB.
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
-cd poc
-.\poc.ps1
-```
+O script PowerShell em `poc/poc.ps1` continua disponível como alternativa de
+demonstração automatizada. Consulte [`RUNBOOK.MD`](RUNBOOK.MD) para os passos e
+limites do laboratório.
 
-- **Porta `:8080` (`50b23bbdf`):** o payload `filename=../app/pwned.html` escapa de `/tmp`, grava `/app/pwned.html` e fica acessível em `http://127.0.0.1:8080/pwned.html`.
-- **Porta `:8081` (`7d8b972`):** o mesmo payload é confinado em `/tmp/<uuid>.html` e `http://127.0.0.1:8081/pwned.html` retorna `HTTP 404 (Cannot GET /pwned.html)`.
-
-Para detalhes completos de reset e troubleshooting, consulte [`RUNBOOK.MD`](RUNBOOK.MD).
 
 ---
 
@@ -99,4 +100,4 @@ Para detalhes completos de reset e troubleshooting, consulte [`RUNBOOK.MD`](RUNB
 - **CVE Record:** https://www.cve.org/CVERecord?id=CVE-2025-59304
 - **DepthFirst Security:** descoberta da vulnerabilidade e submissão do **PR #397** (`f2e89a862`)
 - **Swetrix (`Swetrix/swetrix-api`):** repositório oficial e merge do patch por **Andrii Romasiun** (`7d8b972`)
-- **Nota de Transparência:** o harness `lab/server.ts` instancia o `CdnService` real dos commits `50b23bbdf` e `7d8b972`, adicionando apenas `/lab/cdn-fail` e `express.static('/app')` para demonstração didática local.
+- **Nota de Transparência:** o harness `lab/server.ts` instancia o `CdnService` real dos commits `50b23bbdf` e `7d8b972`, com endpoints e interface específicos do laboratório para demonstrar o resultado localmente.

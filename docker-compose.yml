@@ -10,7 +10,7 @@ services:
       - PORT=8080
       - LAB_VERSION=vulnerable-50b23bbdf
     ports:
-      - "8080:8080"
+    - "127.0.0.1:8080:8080"
 
   swetrix-patched:
     build:
@@ -23,4 +23,4 @@ services:
       - PORT=8081
       - LAB_VERSION=patched-7d8b972
     ports:
-      - "8081:8081"
+      - "127.0.0.1:8081:8081"
