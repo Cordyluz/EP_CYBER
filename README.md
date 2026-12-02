@@ -83,8 +83,8 @@ Start-Process http://127.0.0.1:8081/
 ```
 
 Em cada página, selecione `poc/pwnd.js` e clique em **Enviar e verificar**.
-Esse script demonstrativo apenas altera um aviso visual nesta página. A versão
-vulnerável grava e carrega o script; a corrigida o mantém no diretório
+Esse script demonstrativo substitui a aparência da página pelo painel de
+`pwned.html`. A versão vulnerável grava e carrega o script; a corrigida o mantém no diretório
 temporário. O harness aceita apenas esse arquivo e destino fixos, e limita os
 uploads a 1 MiB.
 
