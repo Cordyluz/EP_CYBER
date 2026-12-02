@@ -5,6 +5,8 @@ import { ConfigService } from '@nestjs/config'
 import { Injectable, InternalServerErrorException } from '@nestjs/common'
 import FormData from 'form-data'
 import { HttpService } from '@nestjs/axios'
+import { extname } from 'path'
+import { v4 as uuidv4 } from 'uuid'
 
 @Injectable()
 export class CdnService {
