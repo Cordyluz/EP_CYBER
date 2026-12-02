@@ -19,17 +19,19 @@ Cada pagina informa qual versao esta atendendo.
 
 ## Demonstrar
 
-1. Em cada pagina, selecione `poc/pwnd.js` (ate 1 MiB).
+1. Em cada pagina, selecione qualquer arquivo de ate 1 MiB. Para ver a alteracao
+   visual, use `poc/pwnd.js`; para comparar uma gravacao comum, use
+   `poc/poc-file.txt` ou outro arquivo.
 2. Clique **Enviar e verificar**.
-3. Na instancia vulneravel, o script substitui o conteudo da pagina pelo painel
-   **YOU HAVE BEEN PWNED**, semelhante ao `pwned.html`. Na corrigida, o arquivo
-   fica confinado ao diretorio temporario e a pagina permanece inalterada.
+3. Arquivos comuns devem retornar sucesso e ser removidos do temporario apos o
+   envio simulado ao CDN. O `pwnd.js` aciona uma falha simulada: na vulneravel,
+   ele permanece em `/app` e substitui a pagina pelo painel **YOU HAVE BEEN
+   PWNED**; na corrigida, fica confinado ao diretorio temporario.
 
-A pagina envia `../app/pwnd.js` como nome do arquivo no proprio campo
-multipart. O arquivo de demonstracao so altera o conteudo visual da pagina; nao
-acessa rede, cookies ou outros dados. O harness rejeita outros arquivos e
-destinos, limita o upload a 1 MiB e simula uma falha do CDN para que a gravacao
-persista e possa ser observada.
+A pagina envia o nome original para uploads comuns e `../app/pwnd.js` para o
+payload visual. Somente o conteudo exato do `poc/pwnd.js` aciona a falha
+simulada do CDN; outros uploads seguem o fluxo de sucesso. O harness rejeita
+separadores de caminho em uploads comuns e limita o upload a 1 MiB.
 O endpoint e uma simplificacao didatica; nao reproduz a autenticacao, o
 controller ou todo o processamento multipart da aplicacao Swetrix.
 

@@ -49,7 +49,8 @@ EP_CYBER/
 │   └── tsconfig.json
 ├── poc/                            # PoC PowerShell e script visual seguro
 │   ├── poc.ps1
-│   └── pwnd.js
+│   ├── pwnd.js
+│   └── poc-file.txt                # Exemplo de upload comum
 ├── docs/                           # Slides da apresentação, roteiro, RCA e relatório EP2
 │   ├── EP2_CVE-2025-59304_Slides.pptx
 │   ├── Apresentacao_02_12.md
@@ -82,11 +83,12 @@ Start-Process http://127.0.0.1:8080/
 Start-Process http://127.0.0.1:8081/
 ```
 
-Em cada página, selecione `poc/pwnd.js` e clique em **Enviar e verificar**.
-Esse script demonstrativo substitui a aparência da página pelo painel de
-`pwned.html`. A versão vulnerável grava e carrega o script; a corrigida o mantém no diretório
-temporário. O harness aceita apenas esse arquivo e destino fixos, e limita os
-uploads a 1 MiB.
+Em cada página, selecione qualquer arquivo de até 1 MiB (por exemplo,
+`poc/poc-file.txt`) e clique em **Enviar e verificar**. Arquivos comuns são
+enviados ao CDN simulado com sucesso e o temporário é removido. Para demonstrar
+a falha, selecione `poc/pwnd.js`: só esse payload recebe uma falha controlada
+do CDN; a vulnerável o deixa gravado e a corrigida o mantém confinado ao
+diretório temporário.
 
 O script PowerShell em `poc/poc.ps1` continua disponível como alternativa de
 demonstração automatizada. Consulte [`RUNBOOK.MD`](RUNBOOK.MD) para os passos e

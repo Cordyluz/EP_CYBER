@@ -1,5 +1,6 @@
 import 'reflect-metadata'
 import { readFileSync } from 'fs'
+import { createHash } from 'crypto'
 import express from 'express'
 import multer from 'multer'
 import axios from 'axios'
@@ -7,6 +8,12 @@ import { CdnService } from './cdn.service'
 
 const app = express()
 const demoPayload = readFileSync('/app/expected-pwnd.js')
+const demoPayloadSha256 = createHash('sha256').update(demoPayload).digest('hex')
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 1024 * 1024 },
+  preservePath: true,
+})
 
 app.get('/', (_req, res, next) => {
   res.setHeader(
@@ -24,28 +31,17 @@ app.get('/pwnd.js', (_req, res, next) => {
     if (error) next(error)
   })
 })
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 1024 * 1024 },
-  preservePath: true,
-})
 
 const PORT = Number(process.env.PORT || 8080)
 const LAB_VERSION = process.env.LAB_VERSION || 'unknown'
 
-// ── Lab-only control: toggle simulated CDN outage ────────────────
-// Only used to preserve the attacker-written file for forensic display.
-// Not part of the Swetrix bug; purely a demo harness convenience.
-let cdnFailMode = process.env.CDN_FAIL === '1'
-app.post('/lab/cdn-fail', (req, res) => {
-  cdnFailMode = req.query.enabled === '1'
-  res.json({ cdnFailMode })
-})
-
-// Mock local CDN endpoint so the lab works 100% offline
-app.post('/mock-cdn/file', (_req, res) => {
-  if (cdnFailMode) {
-    return res.status(500).json({ error: 'Simulated CDN outage' })
+// Mock CDN: only the designated traversal-demo payload simulates a failure.
+app.post('/mock-cdn/file', upload.single('file'), (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ error: 'Missing multipart field "file".' })
+  }
+  if (req.file.buffer.equals(demoPayload)) {
+    return res.status(500).json({ error: 'Simulated CDN failure for the demo payload.' })
   }
   res.json({ filename: `cdn-${Date.now()}.bin` })
 })
@@ -62,7 +58,7 @@ const mockConfigService: any = {
 const cdnService = new CdnService(mockHttpService, mockConfigService)
 
 app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', version: LAB_VERSION, port: PORT })
+  res.json({ status: 'ok', version: LAB_VERSION, port: PORT, demoPayloadSha256 })
 })
 
 /**
@@ -75,11 +71,16 @@ app.post('/extensions', upload.single('file'), async (req, res) => {
   }
 
   const rawName = req.file.originalname
-  if (rawName !== '../app/pwnd.js') {
-    return res.status(400).json({ error: 'This lab only accepts its fixed demo target.' })
-  }
-  if (!req.file.buffer.equals(demoPayload)) {
+  const isDemoPayload = req.file.buffer.equals(demoPayload)
+  const isTraversalDemo = rawName === '../app/pwnd.js' && isDemoPayload
+  if (rawName === '../app/pwnd.js' && !isDemoPayload) {
     return res.status(400).json({ error: 'Select the bundled safe demonstration script.' })
+  }
+  if (isDemoPayload && !isTraversalDemo) {
+    return res.status(400).json({ error: 'The demo script must use its fixed traversal filename.' })
+  }
+  if (!isTraversalDemo && (rawName.length === 0 || rawName === '.' || rawName === '..' || rawName.includes('/') || rawName.includes('\\'))) {
+    return res.status(400).json({ error: 'Path separators are not allowed for ordinary uploads.' })
   }
   const fileObj = { originalName: rawName, buffer: req.file.buffer }
 

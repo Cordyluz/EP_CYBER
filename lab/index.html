@@ -27,14 +27,14 @@
     <h2>Site de demonstracao</h2>
     <p id="site-status">Estado normal: nenhum script substituido.</p>
     <p>Instancia: <span id="version" class="version">verificando...</span></p>
-    <p>Selecione o arquivo <code>poc/pwnd.js</code> (ate 1 MiB). O laboratorio grava em um destino fixo e rejeita outros arquivos ou caminhos.</p>
+    <p>Selecione qualquer arquivo de ate 1 MiB. Somente o conteudo exato do payload visual incluido no repositorio aciona a demonstracao; todos os outros arquivos seguem o upload normal.</p>
     <form id="upload-form">
       <label for="file">Arquivo para enviar</label>
-      <input id="file" name="file" type="file" accept=".js,application/javascript" required>
+      <input id="file" name="file" type="file" required>
       <button id="submit" type="submit">Enviar e verificar</button>
     </form>
     <pre id="result" aria-live="polite">Aguardando arquivo.</pre>
-    <p class="note">O script aceito substitui a aparencia desta pagina pelo painel de demonstracao. Ele nao acessa rede, cookies ou outros dados. A falha do CDN e simulada para preservar o arquivo gravado.</p>
+    <p class="note">Arquivos comuns sao enviados normalmente ao CDN simulado. Somente o payload de demonstracao ativa uma falha controlada para preservar a gravacao e substituir a aparencia da pagina.</p>
   </section>
   <script>
     const form = document.querySelector('#upload-form')
@@ -94,33 +94,51 @@
         const health = await healthResponse.json()
         version = health.version
         versionLabel.textContent = `${health.version} (porta ${health.port})`
-
-        const toggle = await fetch('/lab/cdn-fail?enabled=1', { method: 'POST' })
-        if (!toggle.ok) throw new Error(`Falha ao preparar o CDN simulado: HTTP ${toggle.status}`)
+        const digestBuffer = await crypto.subtle.digest('SHA-256', await file.arrayBuffer())
+        const digest = Array.from(new Uint8Array(digestBuffer), byte => byte.toString(16).padStart(2, '0')).join('')
+        const isDemoPayload = digest === health.demoPayloadSha256
+        const target = isDemoPayload
+          ? { multipartName: '../app/pwnd.js', url: '/pwnd.js' }
+          : { multipartName: file.name, url: '' }
 
         const body = new FormData()
-        body.append('file', file, '../app/pwnd.js')
+        body.append('file', file, target.multipartName)
         const upload = await fetch('/extensions', { method: 'POST', body })
         const uploadResult = await upload.json()
 
-        const evidence = await fetch(`/pwnd.js?check=${Date.now()}`, { cache: 'no-store' })
-        const expectedUploadFailure = upload.status === 500
-          && uploadResult.receivedOriginalName === '../app/pwnd.js'
+        let evidenceStatus = 'nao aplicavel'
         let scriptExecuted = false
-        if (expectedUploadFailure && version.startsWith('vulnerable') && evidence.status === 200) {
-          scriptExecuted = await injectDemoScript()
+        if (isDemoPayload) {
+          const evidence = await fetch(`${target.url}?check=${Date.now()}`, { cache: 'no-store' })
+          evidenceStatus = String(evidence.status)
+          if (upload.status === 500
+            && uploadResult.receivedOriginalName === target.multipartName
+            && version.startsWith('vulnerable')
+            && evidence.status === 200) {
+            scriptExecuted = await injectDemoScript()
+          }
         }
+
+        const expectedUploadFailure = isDemoPayload
+          && upload.status === 500
+          && uploadResult.receivedOriginalName === target.multipartName
+        const ordinaryUploadSucceeded = !isDemoPayload
+          && upload.status === 200
+          && uploadResult.receivedOriginalName === file.name
         let message = 'INCONCLUSIVO: confira os codigos HTTP e a resposta abaixo.'
-        if (expectedUploadFailure && version.startsWith('vulnerable') && evidence.status === 200 && scriptExecuted) {
+        if (ordinaryUploadSucceeded) {
+          message = 'UPLOAD BEM-SUCEDIDO: o CDN aceitou o arquivo e o temporario foi removido.'
+        } else if (expectedUploadFailure && version.startsWith('vulnerable') && evidenceStatus === '200' && scriptExecuted) {
           message = 'VULNERAVEL: o script gravado fora de /tmp alterou esta pagina.'
-        } else if (expectedUploadFailure && version.startsWith('patched') && evidence.status === 404) {
+        } else if (expectedUploadFailure && version.startsWith('patched') && evidenceStatus === '404') {
           message = 'CORRIGIDO: o script ficou confinado ao diretorio temporario e nao alterou a pagina.'
         }
         result.textContent = [
           `Resultado: ${message}`,
           `Instancia: ${version}`,
+          `Arquivo selecionado: ${file.name}`,
           `HTTP do upload: ${upload.status}`,
-          `HTTP do script de prova: ${evidence.status}`,
+          `HTTP do script de prova: ${evidenceStatus}`,
           `Script executado: ${scriptExecuted ? 'sim' : 'nao'}`,
           `Resposta: ${JSON.stringify(uploadResult)}`,
         ].filter(Boolean).join('\n')
@@ -128,11 +146,6 @@
       } catch (error) {
         result.textContent = `Erro na demonstracao: ${error.message}`
       } finally {
-        try {
-          await fetch('/lab/cdn-fail?enabled=0', { method: 'POST' })
-        } catch (error) {
-          result.textContent += `\nAviso: nao foi possivel desativar a falha simulada do CDN: ${error.message}`
-        }
         button.disabled = false
       }
     })
